@@ -18,10 +18,10 @@ const JURISDICTIONS = [
       "Full ownership, advanced infrastructure, and tax advantages for Emirates and global operations.",
     cta: "Estimate Free Zone Cost",
     icon: Layers,
-    image:
-      "https://lh3.googleusercontent.com/aida/ALJJyrBI3faadV8iOCZdjUdC3fcTZNUhmTCVGaNVMP5-R1bKje6YL120jwuG5I7b0E-oJVDyYVc5l0R3Znm2n9ZPYBg3QcDdgcg4tN3PW960giyo59pc_2-Lt9N83i1UeldZz9QGweUSTYnOSk-IwcJBF2-I0qBWTF33GZBMPylULaMD8CKAyw-kMfJgKkEf6ImZTzR7WEgPNEeL2sJReFoZsymWF-9caBBckcC4HCx0tsx0yFEWeTrVJqfgwFJUhLRyIg",
+    image: "/images/jurisdiction-freezone-card.jpg",
     fallbackImage: "/images/formation-freezone.jpg",
-    alt: "Modern Dubai Free Zone innovation office overlooking the city skyline",
+    imagePosition: "object-center",
+    alt: "Global financial district skyline towers at dusk",
   },
   {
     key: "mainland" as JurisdictionType,
@@ -34,10 +34,10 @@ const JURISDICTIONS = [
       "Direct access to the UAE market with zero trade restrictions, government contracts, and scalable visa quotas.",
     cta: "Estimate Mainland Cost",
     icon: Building2,
-    image:
-      "https://lh3.googleusercontent.com/aida/ALJJyrDGLDT2rWiUcs_-ZRxy8bEKvkvrO7wpn7QBXgrnaEYwoJTNCJEAwDv0_OAtbjXgYjh0y65fY-tAT-rTU5ppZLuN3l2axZ496xQn-UImhWJJ0mpa9qs61renNZqHoVM4JxQmyWnEch3Em9bDKaLrrDtsu74YE-uFxGk9RJxsDaIkGXfNPn8XUEPCDRJypsCSqmD-UxplZV5LiRlWnjB18YNQPIQ4g6iMDsOsFTPtUGJN0aqJ3y-1Uzxz6TTCkNYcgw",
+    image: "/images/jurisdiction-mainland-card.jpg",
     fallbackImage: "/images/formation-mainland.jpg",
-    alt: "Dubai Mainland executive boardroom with Downtown skyline view",
+    imagePosition: "object-top",
+    alt: "Emirati and international business partners shaking hands in a modern corporate walkway",
   },
   {
     key: "offshore" as JurisdictionType,
@@ -50,10 +50,10 @@ const JURISDICTIONS = [
       "Minimal regulatory obligations, strong asset protection, and 100% foreign ownership for global wealth and IP holding.",
     cta: "Estimate Offshore Cost",
     icon: ShieldCheck,
-    image:
-      "https://lh3.googleusercontent.com/aida/ALJJyrD6Hn6SdVU_A_Z1RQq-lQWozE38GMhQwxHCD0ADe5HhEjgm1j76sBbIqbkJQE--LQfVPm8gGEWayzbFZMmPEUHZ1cbvyFmRoGgQXpQuXgsW6Fx1irZdr6JJTA-AXmf7BlAUYopNoOaHVK0IDk6cg6xtSfFjmQS-24i82rYpDf9qP8gD7oBVSlPeups4suaagW7mN_OC6A8xRLko5UX6uq2jB0tvoUL-Oji5oObj8lMT527cLImN7H3ACSfLHyD0zoU",
+    image: "/images/jurisdiction-offshore-yacht.jpg",
     fallbackImage: "/images/formation-offshore.jpg",
-    alt: "Luxury global wealth management desk overlooking Dubai Marina",
+    imagePosition: "object-center",
+    alt: "Luxury yacht flying the UAE flag overlooking the Dubai skyline and Burj Khalifa at sunset",
   },
 ] as const;
 
@@ -116,7 +116,7 @@ export function CompanyFormationSection() {
                     alt={item.alt}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${item.imagePosition}`}
                   />
                   {/* Smooth Bottom Vignette into Dark Card Surface */}
                   <div

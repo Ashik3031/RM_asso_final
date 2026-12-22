@@ -22,10 +22,9 @@ const MACRO_METRICS = [
     description:
       "Ranked highly in global FDI and start-up projects across high-growth commercial and service sectors.",
     accentBg: "bg-[#F4ECF8] text-plum border-[#E2D2EC]",
-    image:
-      "https://images.unsplash.com/photo-1759177000910-c406ca6928da?auto=format&fit=crop&w=400&q=80",
+    image: "/images/why-dubai-companies.png",
     fallbackImage: "/images/formation-mainland.jpg",
-    imageAlt: "Dubai DIFC financial district skyscrapers",
+    imageAlt: "Golden 3D Dubai skyline landmarks including Burj Khalifa, Dubai Frame, and Burj Al Arab",
   },
   {
     tag: "10-Year Vision",
@@ -35,10 +34,9 @@ const MACRO_METRICS = [
     description:
       "Designed to double the size of Dubai's economy over the next ten years with broader sectorial growth.",
     accentBg: "bg-[#FBF3E0] text-gold-dark border-[#E9D5A7]",
-    image:
-      "https://images.unsplash.com/photo-1686918269961-507270a5a238?auto=format&fit=crop&w=400&q=80",
+    image: "/images/why-dubai-d33.png",
     fallbackImage: "/images/formation-freezone.jpg",
-    imageAlt: "Dubai Museum of the Future at golden hour",
+    imageAlt: "Golden 3D D33 Economic Agenda emblem with Burj Khalifa and growth bars",
   },
   {
     tag: "Invest in Dubai",
@@ -48,10 +46,9 @@ const MACRO_METRICS = [
     description:
       "Institutional capital, incubators, and policy backing for thirty future high-growth global unicorns.",
     accentBg: "bg-[#F9EDF0] text-plum border-[#E9CFD6]",
-    image:
-      "https://images.unsplash.com/photo-1667592441284-b590021411e3?auto=format&fit=crop&w=400&q=80",
+    image: "/images/why-dubai-unicorns.png",
     fallbackImage: "/images/dubai-architecture-alt.jpg",
-    imageAlt: "Dubai futuristic landmark and innovation towers",
+    imageAlt: "Golden 3D startup growth chart, rocket lightbulb, and rising investment arrow",
   },
 ] as const;
 
@@ -199,7 +196,7 @@ export default function WhyDubaiSection() {
                   alt={metric.imageAlt}
                   loading="lazy"
                   decoding="async"
-                  className="h-24 w-24 shrink-0 rounded-2xl object-cover shadow-sm sm:h-28 sm:w-28"
+                  className="h-28 w-32 shrink-0 object-contain drop-shadow-[0_10px_18px_rgba(25,5,31,0.14)] sm:h-32 sm:w-36"
                 />
               </div>
 

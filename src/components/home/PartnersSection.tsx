@@ -88,9 +88,8 @@ function PartnerCard({
     >
       {!loaded && (
         <span
-          className={`absolute inset-0 flex items-center justify-center px-3 text-center text-[13px] font-semibold leading-snug ${
-            light ? "text-[#241322]" : "text-white"
-          }`}
+          className={`absolute inset-0 flex items-center justify-center px-3 text-center text-[13px] font-semibold leading-snug ${light ? "text-[#241322]" : "text-white"
+            }`}
         >
           {name}
         </span>
