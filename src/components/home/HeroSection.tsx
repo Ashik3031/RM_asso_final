@@ -70,13 +70,12 @@ export function HeroSection() {
       />
 
       {/* Full-Width Fluid Layout aligned with Navbar */}
-      <div className="rma-container relative z-10 flex flex-1 flex-col justify-between pt-28 pb-8 md:pt-32 md:pb-10 lg:pt-32 lg:pb-10">
+      <div className="rma-container relative z-10 flex flex-1 flex-col justify-between pt-28 pb-8 md:pt-32 md:pb-10 lg:pt-[clamp(96px,13svh,128px)] lg:pb-[clamp(24px,4svh,44px)]">
         {/* Center Main Row: Left Editorial Content + Far-Right Timeline Index */}
-        <div className="my-auto flex w-full items-center justify-between gap-8 py-2 lg:mt-12 lg:mb-auto lg:py-4 xl:mt-14">
+        <div className="my-auto flex w-full flex-1 items-center justify-between gap-8 py-4 lg:py-2">
           {/* Left Editorial Content */}
-          <div className="flex max-w-[680px] flex-col gap-6 md:gap-7 lg:max-w-[740px] xl:max-w-[800px]">
-
-            <h1 className="text-[32px] font-semibold leading-[38px] tracking-[-0.5px] text-white sm:text-[42px] sm:leading-[48px] lg:text-[50px] lg:leading-[58px] lg:tracking-[-1.2px] xl:text-[56px] xl:leading-[64px]">
+          <div className="flex max-w-[680px] flex-col gap-5 md:gap-6 lg:max-w-[720px] lg:translate-y-2 xl:max-w-[780px]">
+            <h1 className="text-[32px] font-semibold leading-[38px] tracking-[-0.5px] text-white sm:text-[42px] sm:leading-[48px] lg:text-[clamp(42px,3.4vw,56px)] lg:leading-[1.13] lg:tracking-[-1.1px]">
               <span className="block sm:whitespace-nowrap">
                 Business Setup &amp; Company
               </span>
@@ -85,7 +84,7 @@ export function HeroSection() {
               </span>
             </h1>
 
-            <p className="max-w-[600px] text-pretty text-[16px] leading-[26px] text-lavender/90 md:text-[18px] md:leading-[29px] xl:max-w-[650px]">
+            <p className="max-w-[580px] text-pretty text-[15.5px] leading-[25px] text-lavender/90 md:text-[17px] md:leading-[27px] xl:max-w-[630px] xl:text-[17.5px] xl:leading-[28px]">
               Get comprehensive business setup services all in one place from
               accredited industry experts. We help hundreds of founders,
               investors, and international enterprises every year to start,
@@ -94,7 +93,7 @@ export function HeroSection() {
             </p>
 
             {/* Primary & Secondary CTAs separated by subtle hairline */}
-            <div className="flex flex-wrap items-center gap-5 pt-3 sm:gap-6">
+            <div className="flex flex-wrap items-center gap-5 pt-2 sm:gap-6">
               <a
                 href="#calculator"
                 className="bg-gradient-gold inline-flex items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-[15px] font-semibold leading-[20px] tracking-[0.2px] text-plum-deep transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold active:scale-[0.98]"
@@ -126,7 +125,7 @@ export function HeroSection() {
           {/* Far-Right Editorial Vertical Numbered Timeline Index (Desktop) */}
           <aside
             aria-label="Quick sections"
-            className="relative hidden shrink-0 flex-col gap-7 py-2 pl-7 lg:flex lg:-mt-8 xl:pr-2"
+            className="relative hidden shrink-0 flex-col gap-5 self-start py-1 pl-7 lg:mt-[clamp(16px,5svh,56px)] lg:flex xl:gap-6 xl:pr-2"
           >
             {/* Continuous Vertical Hairline Rail */}
             <span
@@ -138,7 +137,7 @@ export function HeroSection() {
               <React.Fragment key={item.num}>
                 <a
                   href={item.href}
-                  className="group relative flex flex-col gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="group relative flex flex-col gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   {/* Horizontal Tick Mark on the Rail */}
                   <span
@@ -154,7 +153,7 @@ export function HeroSection() {
                   >
                     {item.num}
                   </span>
-                  <span className="text-[13.5px] font-normal leading-[19px] tracking-[0.01em] text-white/85 transition-colors group-hover:text-white">
+                  <span className="text-[13.5px] font-normal leading-[18px] tracking-[0.01em] text-white/85 transition-colors group-hover:text-white">
                     <span className="block">{item.line1}</span>
                     <span className="block">{item.line2}</span>
                   </span>
@@ -172,7 +171,7 @@ export function HeroSection() {
         </div>
 
         {/* Bottom-Left 3-Stat Strip anchored cleanly inside the viewport */}
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 pb-2 sm:flex-nowrap sm:gap-x-10 lg:mt-4 lg:gap-x-12 lg:pb-3">
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 sm:flex-nowrap sm:gap-x-10 lg:mt-0 lg:gap-x-12">
           <div className="flex flex-col gap-1 border-r border-white/15 pr-6 sm:pr-10 lg:pr-12">
             <span className="whitespace-nowrap text-[22px] font-semibold leading-[28px] tracking-[-0.2px] text-white tabular-nums sm:text-[26px] sm:leading-[32px]">
               71,830+
