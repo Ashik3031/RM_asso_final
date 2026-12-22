@@ -1,0 +1,15 @@
+/* Tailwind has no built-in keyframes for these, so they live here. */
+@keyframes rmp-draw { 0% { stroke-dashoffset: 1; opacity: 1 } 65% { stroke-dashoffset: 0; opacity: 1 } 100% { stroke-dashoffset: 0; opacity: 0 } }
+@keyframes rmp-fade { to { opacity: 1 } }
+@keyframes rmp-rise { from { opacity: 0; transform: translateY(46px) } to { opacity: 1; transform: none } }
+@keyframes rmp-drop { 0% { opacity: 0; transform: translateY(-90px) rotate(-9deg) } 55% { opacity: 1; transform: translateY(6px) rotate(2deg) } 75% { transform: translateY(-8px) rotate(-1deg) } 100% { opacity: 1; transform: none } }
+@keyframes rmp-shine { 0% { opacity: 1; transform: translateX(0) } 35% { opacity: 1; transform: translateX(1100px) } 36%, 100% { opacity: 0; transform: translateX(1100px) } }
+@keyframes rmp-float { 50% { transform: translateY(-9px) } }
+@keyframes rmp-breathe { 50% { transform: scale(1.16); opacity: .65 } }
+@keyframes rmp-pulse { 0% { stroke-dashoffset: 48; opacity: 1 } 28% { stroke-dashoffset: -500; opacity: 1 } 29%, 100% { stroke-dashoffset: -500; opacity: 0 } }
+@keyframes rmp-hit { 0%, 30%, 100% { box-shadow: 0 10px 30px rgba(0,0,0,.28) } 9% { box-shadow: 0 0 0 3px rgba(231,203,139,.75), 0 0 34px rgba(231,203,139,.5) } }
+
+@media (prefers-reduced-motion: reduce) {
+  #partners * { animation: none !important; transition: none !important }
+  #partners [data-reveal] { opacity: 1 !important }
+}
