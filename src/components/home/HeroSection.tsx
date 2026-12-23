@@ -27,21 +27,21 @@ export function HeroSection() {
         />
       </div>
 
-      {/* Top Sky Scrim for Crisp Centered Typography & Navbar Readability */}
+      {/* Full-Bleed RichMan Plum Theme Dark Overlay */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[58%] bg-gradient-to-b from-[#14031C]/75 via-[#14031C]/35 via-55% to-transparent"
+        className="pointer-events-none absolute inset-0 bg-plum/45"
         aria-hidden="true"
       />
 
-      {/* Soft Mobile Readability Tint */}
+      {/* Top Plum Sky Vignette for Crisp Centered Typography & Navbar Readability */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[#14031C]/25 md:bg-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[62%] bg-gradient-to-b from-plum-deep/75 via-plum/35 via-55% to-transparent"
         aria-hidden="true"
       />
 
-      {/* Soft Bottom Vignette for Floating Stats Legibility */}
+      {/* Bottom Plum Vignette for Floating Stats Legibility */}
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#14031C]/85 via-[#14031C]/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-plum-deep/90 via-plum/45 to-transparent"
         aria-hidden="true"
       />
 
