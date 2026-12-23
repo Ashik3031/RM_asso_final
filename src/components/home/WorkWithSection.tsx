@@ -41,15 +41,17 @@ export function WorkWithSection() {
                 <li
                   key={`${logo.name}-${idx}`}
                   aria-hidden={isDuplicate || undefined}
-                  className="flex shrink-0 items-center justify-center px-7 sm:px-9 lg:px-12"
+                  className="flex shrink-0 items-center justify-center px-6 sm:px-8 lg:px-10"
                 >
-                  <Image
-                    src={logo.src}
-                    alt={isDuplicate ? "" : logo.name}
-                    width={240}
-                    height={88}
-                    className="h-14 w-auto object-contain transition-transform duration-300 hover:scale-105 sm:h-16 lg:h-[76px]"
-                  />
+                  <div className="flex h-[76px] w-[160px] items-center justify-center sm:h-[84px] sm:w-[180px] lg:h-[92px] lg:w-[205px]">
+                    <Image
+                      src={logo.src}
+                      alt={isDuplicate ? "" : logo.name}
+                      width={260}
+                      height={110}
+                      className="h-full w-full object-contain transition-transform duration-300 hover:scale-105"
+                    />
+                  </div>
                 </li>
               );
             })}

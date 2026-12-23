@@ -45,6 +45,11 @@ export const COMPANY = {
 
 export const VERIFIED_ECOSYSTEM_LOGOS = [
   {
+    name: "RAK Innovation City",
+    src: "/images/partners/innovation-city.png",
+    category: "Innovation Free Zone",
+  },
+  {
     name: "Dubai Economy (DET)",
     src: "/images/partners/dubai-economy.png",
     category: "Government Authority",
@@ -52,11 +57,6 @@ export const VERIFIED_ECOSYSTEM_LOGOS = [
   {
     name: "DMCC",
     src: "/images/partners/dmcc.png",
-    category: "Free Zone Authority",
-  },
-  {
-    name: "RAKEZ (Ras Al Khaimah Economic Zone)",
-    src: "/images/partners/rakez.png",
     category: "Free Zone Authority",
   },
   {
@@ -88,11 +88,6 @@ export const VERIFIED_ECOSYSTEM_LOGOS = [
     name: "Masdar City Free Zone",
     src: "/images/partners/masdar-city.png",
     category: "Free Zone Authority",
-  },
-  {
-    name: "Sharjah Research Technology and Innovation Park (SRTIP)",
-    src: "/images/partners/srtip.png",
-    category: "Innovation Free Zone",
   },
   {
     name: "Sharjah Media City (Shams)",

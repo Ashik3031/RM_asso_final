@@ -100,16 +100,16 @@ export function CompanyFormationSection() {
         </div>
 
         {/* 3-Column Tall Editorial Card Grid */}
-        <div className="grid grid-cols-1 items-stretch gap-7 md:grid-cols-3 lg:gap-8 xl:gap-10">
+        <div className="grid grid-cols-1 items-stretch gap-5 sm:gap-7 md:grid-cols-3 lg:gap-8 xl:gap-10">
           {JURISDICTIONS.map((item) => {
             const PillIcon = item.icon;
             return (
               <article
                 key={item.key}
-                className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-white/15 bg-[#120A16]/95 shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/45"
+                className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-white/15 bg-[#120A16]/95 shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/45 sm:rounded-[24px]"
               >
                 {/* Tall Top Architectural Image */}
-                <div className="relative h-[290px] shrink-0 overflow-hidden bg-[#120A16] sm:h-[320px] lg:h-[350px] xl:h-[385px]">
+                <div className="relative h-[220px] shrink-0 overflow-hidden bg-[#120A16] sm:h-[320px] lg:h-[350px] xl:h-[385px]">
                   <SafeImage
                     src={item.image}
                     fallbackSrc={item.fallbackImage}
@@ -120,49 +120,49 @@ export function CompanyFormationSection() {
                   />
                   {/* Smooth Bottom Vignette into Dark Card Surface */}
                   <div
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#120A16] via-[#120A16]/65 to-transparent"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#120A16] via-[#120A16]/65 to-transparent sm:h-40"
                     aria-hidden="true"
                   />
-                  <span className="absolute top-5 left-5 inline-flex items-center rounded-full border border-white/20 bg-black/45 px-4 py-1.5 text-[13px] font-medium leading-[18px] text-white backdrop-blur-md">
+                  <span className="absolute top-3.5 left-3.5 inline-flex items-center rounded-full border border-white/20 bg-black/45 px-3 py-1 text-[12px] font-medium leading-[16px] text-white backdrop-blur-md sm:top-5 sm:left-5 sm:px-4 sm:py-1.5 sm:text-[13px] sm:leading-[18px]">
                     {item.badge}
                   </span>
                 </div>
 
                 {/* Overlapping Dual Pill Row */}
-                <div className="relative z-10 -mt-7 flex flex-wrap items-center gap-2.5 px-7 lg:px-8">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#160C1B]/90 px-4 py-2 text-[13px] font-medium leading-[18px] text-white backdrop-blur-md">
+                <div className="relative z-10 -mt-5 flex flex-wrap items-center gap-2 px-5 sm:-mt-7 sm:gap-2.5 sm:px-7 lg:px-8">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#160C1B]/90 px-3 py-1.5 text-[12px] font-medium leading-[16px] text-white backdrop-blur-md sm:gap-2 sm:px-4 sm:py-2 sm:text-[13px] sm:leading-[18px]">
                     <PillIcon
-                      className="h-4 w-4 text-gold-soft"
+                      className="h-3.5 w-3.5 text-gold-soft sm:h-4 sm:w-4"
                       aria-hidden="true"
                     />
                     <span>{item.pillText}</span>
                   </span>
-                  <span className="inline-flex items-center rounded-full border border-white/20 bg-[#160C1B]/90 px-4 py-2 text-[13px] font-medium leading-[18px] text-lavender/95 tabular-nums backdrop-blur-md">
+                  <span className="inline-flex items-center rounded-full border border-white/20 bg-[#160C1B]/90 px-3 py-1.5 text-[12px] font-medium leading-[16px] text-lavender/95 tabular-nums backdrop-blur-md sm:px-4 sm:py-2 sm:text-[13px] sm:leading-[18px]">
                     {item.pillPrice}
                   </span>
                 </div>
 
                 {/* Spacious Card Body */}
-                <div className="flex flex-1 flex-col justify-between gap-6 px-7 pt-6 pb-8 lg:px-8 lg:pt-7 lg:pb-9">
-                  <div className="flex flex-col gap-3.5">
-                    <h3 className="text-[26px] font-semibold leading-[32px] tracking-[-0.02em] text-white lg:text-[30px] lg:leading-[36px]">
+                <div className="flex flex-1 flex-col justify-between gap-4 px-5 pt-4 pb-6 sm:gap-6 sm:px-7 sm:pt-6 sm:pb-8 lg:px-8 lg:pt-7 lg:pb-9">
+                  <div className="flex flex-col gap-2.5 sm:gap-3.5">
+                    <h3 className="text-[22px] font-semibold leading-[28px] tracking-[-0.02em] text-white sm:text-[26px] sm:leading-[32px] lg:text-[30px] lg:leading-[36px]">
                       <span className="block">{item.titleLine1}</span>
                       <span className="block">{item.titleLine2}</span>
                     </h3>
-                    <p className="text-pretty text-[15px] leading-[25px] text-lavender/85 lg:text-[16px] lg:leading-[26px]">
+                    <p className="text-pretty text-[14px] leading-[22px] text-lavender/85 sm:text-[15px] sm:leading-[25px] lg:text-[16px] lg:leading-[26px]">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="pt-2">
+                  <div className="pt-1 sm:pt-2">
                     <button
                       type="button"
                       onClick={() => handleSelectJurisdiction(item.key)}
-                      className="group/btn inline-flex cursor-pointer items-center gap-2 text-[15px] font-medium leading-[22px] text-gold-soft transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:text-[16px]"
+                      className="group/btn inline-flex cursor-pointer items-center gap-2 text-[14px] font-medium leading-[20px] text-gold-soft transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:text-[15px] sm:leading-[22px] lg:text-[16px]"
                     >
                       <span>{item.cta}</span>
                       <ArrowUpRight
-                        className="h-[18px] w-[18px] transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                        className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 sm:h-[18px] sm:w-[18px]"
                         aria-hidden="true"
                       />
                     </button>

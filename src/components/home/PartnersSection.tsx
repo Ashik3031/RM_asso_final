@@ -142,13 +142,13 @@ export function PartnersSection() {
       className="group/rmp relative overflow-hidden bg-[radial-gradient(ellipse_70%_60%_at_50%_58%,#3a1f3b_0%,#241322_55%,#1b0d1a_100%)] py-10 lg:py-12"
     >
       <div className="rma-container">
-        <div className="mx-auto max-w-xl text-center">
+        <div className="mx-auto max-w-5xl text-center">
           <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#BB954E]">
-            The RichMan Group
+            The RichMan Business Ecosystem
           </span>
-          <h2 className="mt-1.5 text-balance text-[clamp(22px,3vw,34px)] font-semibold leading-[1.16] tracking-[-0.025em] text-white">
-            Group Companies &amp;{" "}
-            <span className="text-white/50">Strategic Ventures</span>
+          <h2 className="mt-1.5 text-[clamp(20px,2.5vw,34px)] font-semibold leading-[1.16] tracking-[-0.025em] text-white md:whitespace-nowrap">
+            Everything Your Business Needs.{" "}<br />
+            <span className="text-white/50">Under One Roof.</span>
           </h2>
         </div>
 
