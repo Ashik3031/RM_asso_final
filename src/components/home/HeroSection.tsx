@@ -4,78 +4,52 @@ import React from "react";
 import Image from "next/image";
 import { ArrowUpRight, Play } from "lucide-react";
 
-const HERO_PORTALS_IMAGE = "/images/hero-dubai-portals.jpg";
-
-const QUICK_INDEX = [
-  {
-    num: "01",
-    line1: "Company",
-    line2: "Formation",
-    href: "#jurisdictions",
-    featured: true,
-  },
-  {
-    num: "02",
-    line1: "Business",
-    line2: "Licensing",
-    href: "#steps",
-    featured: true,
-    dividerAfter: true,
-  },
-  {
-    num: "03",
-    line1: "Corporate",
-    line2: "Banking",
-    href: "#steps",
-    featured: false,
-  },
-  {
-    num: "04",
-    line1: "Visa &",
-    line2: "Residency",
-    href: "#solutions",
-    featured: false,
-  },
-] as const;
+const HERO_BACKGROUND_IMAGE = "/images/hero-dubai-plum-twilight.jpg";
 
 export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[100svh] w-full flex-col overflow-hidden bg-[#080810] text-white lg:h-[100svh] lg:min-h-[640px]"
+      className="relative flex min-h-[100svh] w-full flex-col overflow-hidden bg-plum-deep text-white lg:h-[100svh] lg:min-h-[640px]"
     >
-      {/* Full-Bleed Architectural Portal Visual scaled naturally without zooming */}
+      {/* Full-Bleed Architectural Dubai Skyline Canopy Background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
         <Image
-          src={HERO_PORTALS_IMAGE}
-          alt="Architectural Dubai skyline portals with golden-hour Burj Khalifa"
+          src={HERO_BACKGROUND_IMAGE}
+          alt="Dubai skyline with Burj Khalifa under a plum-violet twilight sky framed by a modern illuminated canopy"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[64%_bottom] lg:object-contain lg:object-right-bottom"
+          className="object-cover object-center"
         />
       </div>
 
-      {/* Soft Left & Bottom Scrim for Seamless Blend & Crisp Readability */}
+      {/* Top Sky Scrim for Crisp Centered Typography & Navbar Readability */}
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#080810] via-[#080810]/35 to-transparent"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#080810]/65 via-[#080810]/20 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[58%] bg-gradient-to-b from-[#14031C]/75 via-[#14031C]/35 via-55% to-transparent"
         aria-hidden="true"
       />
 
-      {/* Full-Width Fluid Layout aligned with Navbar */}
-      <div className="rma-container relative z-10 flex flex-1 flex-col justify-between pt-28 pb-8 md:pt-32 md:pb-10 lg:pt-[clamp(96px,13svh,128px)] lg:pb-[clamp(24px,4svh,44px)]">
-        {/* Center Main Row: Left Editorial Content + Far-Right Timeline Index */}
-        <div className="my-auto flex w-full flex-1 items-center justify-between gap-8 py-4 lg:py-2">
-          {/* Left Editorial Content */}
-          <div className="flex max-w-[680px] flex-col gap-5 md:gap-6 lg:max-w-[720px] lg:translate-y-2 xl:max-w-[780px]">
-            <h1 className="text-[32px] font-semibold leading-[38px] tracking-[-0.5px] text-white sm:text-[42px] sm:leading-[48px] lg:text-[clamp(42px,3.4vw,56px)] lg:leading-[1.13] lg:tracking-[-1.1px]">
+      {/* Soft Mobile Readability Tint */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-[#14031C]/25 md:bg-transparent"
+        aria-hidden="true"
+      />
+
+      {/* Soft Bottom Vignette for Floating Stats Legibility */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#14031C]/85 via-[#14031C]/40 to-transparent"
+        aria-hidden="true"
+      />
+
+      {/* Full-Width Minimal Centered Layout */}
+        <div className="rma-container relative z-10 flex flex-1 flex-col items-center justify-between pt-36 pb-7 sm:pt-40 sm:pb-9 lg:pt-[clamp(204px,28svh,272px)] lg:pb-[clamp(22px,3.6svh,38px)]">
+          {/* Minimal Upper-Center Editorial Block */}
+          <div className="mx-auto flex w-full max-w-[680px] flex-col items-center gap-3.5 text-center sm:gap-4">
+            <h1 className="text-[30px] font-semibold leading-[1.14] tracking-[-0.025em] text-white sm:text-[40px] lg:text-[clamp(36px,3.2vw,52px)] lg:leading-[1.12] lg:tracking-[-0.03em]">
               <span className="block sm:whitespace-nowrap">
                 Business Setup &amp; Company
               </span>
@@ -84,120 +58,65 @@ export function HeroSection() {
               </span>
             </h1>
 
-            <p className="max-w-[580px] text-pretty text-[15.5px] leading-[25px] text-lavender/90 md:text-[17px] md:leading-[27px] xl:max-w-[630px] xl:text-[17.5px] xl:leading-[28px]">
-              Get comprehensive business setup services all in one place from
-              accredited industry experts. We help hundreds of founders,
-              investors, and international enterprises every year to start,
-              license, bank, and evolve seamlessly across Dubai Mainland, Free
-              Zones, and the wider UAE.
+            <p className="mx-auto max-w-[540px] text-pretty text-[14.5px] leading-[1.6] text-white/75 sm:text-[15.5px] lg:text-[16px]">
+              End-to-end Dubai Mainland, Free Zone, and Offshore company
+              formation, licensing, visas, and corporate banking from accredited
+              UAE specialists.
             </p>
 
-            {/* Primary & Secondary CTAs separated by subtle hairline */}
-            <div className="flex flex-wrap items-center gap-5 pt-2 sm:gap-6">
+            {/* Minimal Centered Dual CTA Row */}
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2 sm:gap-3.5">
               <a
                 href="#calculator"
-                className="bg-gradient-gold inline-flex items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-[15px] font-semibold leading-[20px] tracking-[0.2px] text-plum-deep transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold active:scale-[0.98]"
+                className="bg-gradient-gold inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full px-6 py-2.5 text-[14px] font-semibold leading-[20px] tracking-[0.15px] text-plum-deep shadow-[0_10px_24px_rgba(0,0,0,0.28)] transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold active:scale-[0.98] sm:min-h-[44px] sm:px-6.5 sm:text-[14.5px]"
               >
                 <span>Calculate Setup Cost</span>
-                <ArrowUpRight className="h-[18px] w-[18px]" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
-
-              <span
-                aria-hidden="true"
-                className="hidden h-7 w-px bg-white/15 sm:block"
-              />
 
               <a
                 href="#comparison"
-                className="group inline-flex items-center gap-3 rounded-full text-[15px] font-semibold leading-[20px] tracking-[0.2px] text-white/90 transition-colors duration-200 hover:text-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="group inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-white/25 bg-white/[0.04] px-5 py-2.5 text-[14px] font-medium leading-[20px] tracking-[0.15px] text-white/95 backdrop-blur-sm transition-all duration-200 hover:border-gold-soft/70 hover:bg-white/[0.08] hover:text-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:min-h-[44px] sm:px-6 sm:text-[14.5px]"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/45 bg-plum-deep/40 transition-colors group-hover:border-gold-soft">
-                  <Play
-                    className="h-4 w-4 translate-x-[1px] fill-gold-soft text-gold-soft"
-                    aria-hidden="true"
-                  />
-                </span>
+                <Play
+                  className="h-3 w-3 fill-gold-soft text-gold-soft transition-transform duration-200 group-hover:scale-110"
+                  aria-hidden="true"
+                />
                 <span>Compare Jurisdictions</span>
               </a>
             </div>
           </div>
 
-          {/* Far-Right Editorial Vertical Numbered Timeline Index (Desktop) */}
-          <aside
-            aria-label="Quick sections"
-            className="relative hidden shrink-0 flex-col gap-5 self-start py-1 pl-7 lg:mt-[clamp(16px,5svh,56px)] lg:flex xl:gap-6 xl:pr-2"
-          >
-            {/* Continuous Vertical Hairline Rail */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute top-2 bottom-2 left-0 w-px bg-white/25"
-            />
-
-            {QUICK_INDEX.map((item) => (
-              <React.Fragment key={item.num}>
-                <a
-                  href={item.href}
-                  className="group relative flex flex-col gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                >
-                  {/* Horizontal Tick Mark on the Rail */}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-[9px] -left-7 h-px w-1.5 bg-white/40 transition-all duration-200 group-hover:w-2.5 group-hover:bg-gold-soft"
-                  />
-                  <span
-                    className={
-                      item.featured
-                        ? "text-[13px] font-medium leading-[18px] tracking-[0.04em] text-white/95 tabular-nums transition-colors group-hover:text-gold-soft"
-                        : "text-[13px] font-normal leading-[18px] tracking-[0.04em] text-white/55 tabular-nums transition-colors group-hover:text-gold-soft"
-                    }
-                  >
-                    {item.num}
-                  </span>
-                  <span className="text-[13.5px] font-normal leading-[18px] tracking-[0.01em] text-white/85 transition-colors group-hover:text-white">
-                    <span className="block">{item.line1}</span>
-                    <span className="block">{item.line2}</span>
-                  </span>
-                </a>
-
-                {"dividerAfter" in item && item.dividerAfter && (
-                  <span
-                    aria-hidden="true"
-                    className="my-0.5 block h-px w-3 bg-white/30"
-                  />
-                )}
-              </React.Fragment>
-            ))}
-          </aside>
-        </div>
-
-        {/* Bottom-Left 3-Stat Strip anchored cleanly inside the viewport */}
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 sm:flex-nowrap sm:gap-x-10 lg:mt-0 lg:gap-x-12">
-          <div className="flex flex-col gap-1 border-r border-white/15 pr-6 sm:pr-10 lg:pr-12">
-            <span className="whitespace-nowrap text-[22px] font-semibold leading-[28px] tracking-[-0.2px] text-white tabular-nums sm:text-[26px] sm:leading-[32px]">
-              71,830+
-            </span>
-            <span className="whitespace-nowrap text-[13px] leading-[18px] text-lavender/80 sm:text-[14px]">
-              New Companies
-            </span>
-          </div>
-          <div className="flex flex-col gap-1 border-r border-white/15 pr-6 sm:pr-10 lg:pr-12">
-            <span className="whitespace-nowrap text-[22px] font-semibold leading-[28px] tracking-[-0.2px] text-white tabular-nums sm:text-[26px] sm:leading-[32px]">
-              100%
-            </span>
-            <span className="whitespace-nowrap text-[13px] leading-[18px] text-lavender/80 sm:text-[14px]">
-              Foreign Ownership
-            </span>
-          </div>
-          <div className="flex flex-col gap-1">
-            <span className="whitespace-nowrap text-[22px] font-semibold leading-[28px] tracking-[-0.2px] text-white tabular-nums sm:text-[26px] sm:leading-[32px]">
-              3–5 Days
-            </span>
-            <span className="whitespace-nowrap text-[13px] leading-[18px] text-lavender/80 sm:text-[14px]">
-              Setup Timeline
-            </span>
+          {/* Minimal Borderless Bottom-Center 3-Stat Strip */}
+          <div className="mx-auto mt-10 w-full max-w-[540px] lg:mt-0">
+            <div className="grid grid-cols-3 divide-x divide-white/15 text-center">
+              <div className="flex flex-col items-center gap-0.5 px-2 sm:px-4">
+                <span className="whitespace-nowrap text-[18px] font-semibold leading-[24px] tracking-[-0.02em] text-white tabular-nums sm:text-[22px] sm:leading-[28px]">
+                  71,830+
+                </span>
+                <span className="text-[11px] leading-[15px] text-white/70 sm:whitespace-nowrap sm:text-[12.5px] sm:leading-[17px]">
+                  New Companies
+                </span>
+              </div>
+              <div className="flex flex-col items-center gap-0.5 px-2 sm:px-4">
+                <span className="whitespace-nowrap text-[18px] font-semibold leading-[24px] tracking-[-0.02em] text-white tabular-nums sm:text-[22px] sm:leading-[28px]">
+                  100%
+                </span>
+                <span className="text-[11px] leading-[15px] text-white/70 sm:whitespace-nowrap sm:text-[12.5px] sm:leading-[17px]">
+                  Foreign Ownership
+                </span>
+              </div>
+              <div className="flex flex-col items-center gap-0.5 px-2 sm:px-4">
+                <span className="whitespace-nowrap text-[18px] font-semibold leading-[24px] tracking-[-0.02em] text-white tabular-nums sm:text-[22px] sm:leading-[28px]">
+                  3–5 Days
+                </span>
+                <span className="text-[11px] leading-[15px] text-white/70 sm:whitespace-nowrap sm:text-[12.5px] sm:leading-[17px]">
+                  Setup Timeline
+                </span>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+    </section >
   );
 }

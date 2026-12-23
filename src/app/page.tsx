@@ -52,8 +52,7 @@ export default function HomePage() {
       <CompanyFormationSection />
       {/* 04. Side-by-Side Comparison Matrix (Collapsible Dropdown) */}
       <JurisdictionComparisonSection />
-      {/* 08. Partner Companies & UAE Ecosystem */}
-      <PartnersSection />
+
       {/* 05. 6 Steps to Set Up a Business in Dubai (Interactive Stepper) */}
       <HowItWorksSection />
       {/* 06. Interactive Business Setup Cost Calculator */}
@@ -65,6 +64,8 @@ export default function HomePage() {
       <AccountingPackagesSection />
       {/* 09. Verified Google Reviews */}
       <TestimonialsSection />
+      {/* 08. Partner Companies & UAE Ecosystem */}
+      <PartnersSection />
       {/* 10. Insights & Updates */}
       <InsightsPreviewSection />
       {/* 11. Frequently Asked Questions */}

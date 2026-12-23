@@ -50,6 +50,21 @@ export const VERIFIED_ECOSYSTEM_LOGOS = [
     category: "Government Authority",
   },
   {
+    name: "DMCC",
+    src: "/images/partners/dmcc.png",
+    category: "Free Zone Authority",
+  },
+  {
+    name: "RAKEZ (Ras Al Khaimah Economic Zone)",
+    src: "/images/partners/rakez.png",
+    category: "Free Zone Authority",
+  },
+  {
+    name: "Jafza (Jebel Ali Free Zone)",
+    src: "/images/partners/jafza.png",
+    category: "Free Zone Authority",
+  },
+  {
     name: "DIFC",
     src: "/images/partners/difc.png",
     category: "Financial Free Zone",
@@ -60,6 +75,26 @@ export const VERIFIED_ECOSYSTEM_LOGOS = [
     category: "Free Zone Authority",
   },
   {
+    name: "Meydan Free Zone",
+    src: "/images/partners/meydan-fz.png",
+    category: "Free Zone Authority",
+  },
+  {
+    name: "DAFZA (Dubai Airport Freezone)",
+    src: "/images/partners/dafza.png",
+    category: "Free Zone Authority",
+  },
+  {
+    name: "Masdar City Free Zone",
+    src: "/images/partners/masdar-city.png",
+    category: "Free Zone Authority",
+  },
+  {
+    name: "Sharjah Research Technology and Innovation Park (SRTIP)",
+    src: "/images/partners/srtip.png",
+    category: "Innovation Free Zone",
+  },
+  {
     name: "Sharjah Media City (Shams)",
     src: "/images/partners/shams.png",
     category: "Free Zone Authority",
@@ -68,11 +103,6 @@ export const VERIFIED_ECOSYSTEM_LOGOS = [
     name: "SPC Free Zone",
     src: "/images/partners/spc-freezone.png",
     category: "Free Zone Authority",
-  },
-  {
-    name: "Sharjah Research Technology and Innovation Park (SRTIP)",
-    src: "/images/partners/srtip.png",
-    category: "Innovation Free Zone",
   },
   {
     name: "GDRFA Dubai",
