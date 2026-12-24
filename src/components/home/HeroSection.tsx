@@ -430,116 +430,226 @@ export function HeroSection() {
           );
       });
 
-        // Responsive 3D depth parallax: foreground architectural R & image glide smoothly while the bold headline stays anchored behind the R
-        if (window.matchMedia("(pointer: fine)").matches) {
-          if (stageCameraRef.current) {
-            quickParallaxX = gsap.quickTo(stageCameraRef.current, "x", {
-              duration: 0.9,
-              ease: "power3.out",
-            });
-            quickParallaxY = gsap.quickTo(stageCameraRef.current, "y", {
-              duration: 0.9,
-              ease: "power3.out",
-            });
-          }
-    if (brandAnchorRef.current) {
-      quickAnchorX = gsap.quickTo(brandAnchorRef.current, "x", {
-        duration: 0.9,
-        ease: "power3.out",
-      });
-      quickAnchorY = gsap.quickTo(brandAnchorRef.current, "y", {
-        duration: 0.9,
-        ease: "power3.out",
-      });
-    }
-  }
+      // Responsive 3D depth parallax: foreground architectural R & image glide smoothly while the bold headline stays anchored behind the R
+      if (window.matchMedia("(pointer: fine)").matches) {
+        if (stageCameraRef.current) {
+          quickParallaxX = gsap.quickTo(stageCameraRef.current, "x", {
+            duration: 0.9,
+            ease: "power3.out",
+          });
+          quickParallaxY = gsap.quickTo(stageCameraRef.current, "y", {
+            duration: 0.9,
+            ease: "power3.out",
+          });
+        }
+        if (brandAnchorRef.current) {
+          quickAnchorX = gsap.quickTo(brandAnchorRef.current, "x", {
+            duration: 0.9,
+            ease: "power3.out",
+          });
+          quickAnchorY = gsap.quickTo(brandAnchorRef.current, "y", {
+            duration: 0.9,
+            ease: "power3.out",
+          });
+        }
+      }
     }, section);
 
-const handlePointerMove = (e: PointerEvent) => {
-  const nx = e.clientX / window.innerWidth - 0.5;
-  const ny = e.clientY / window.innerHeight - 0.5;
-  if (quickParallaxX && quickParallaxY) {
-    quickParallaxX(-nx * 18);
-    quickParallaxY(-ny * 10);
-  }
-  // Counter-offset keeps the distant headline solidly anchored while the foreground R & image shift smoothly across it
-  if (quickAnchorX && quickAnchorY) {
-    quickAnchorX(nx * 15);
-    quickAnchorY(ny * 8);
-  }
-};
+    const handlePointerMove = (e: PointerEvent) => {
+      const nx = e.clientX / window.innerWidth - 0.5;
+      const ny = e.clientY / window.innerHeight - 0.5;
+      if (quickParallaxX && quickParallaxY) {
+        quickParallaxX(-nx * 18);
+        quickParallaxY(-ny * 10);
+      }
+      // Counter-offset keeps the distant headline solidly anchored while the foreground R & image shift smoothly across it
+      if (quickAnchorX && quickAnchorY) {
+        quickAnchorX(nx * 15);
+        quickAnchorY(ny * 8);
+      }
+    };
 
-const handlePointerLeave = () => {
-  if (quickParallaxX && quickParallaxY) {
-    quickParallaxX(0);
-    quickParallaxY(0);
-  }
-  if (quickAnchorX && quickAnchorY) {
-    quickAnchorX(0);
-    quickAnchorY(0);
-  }
-};
+    const handlePointerLeave = () => {
+      if (quickParallaxX && quickParallaxY) {
+        quickParallaxX(0);
+        quickParallaxY(0);
+      }
+      if (quickAnchorX && quickAnchorY) {
+        quickAnchorX(0);
+        quickAnchorY(0);
+      }
+    };
 
-if (!prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
-  section.addEventListener("pointermove", handlePointerMove, {
-    passive: true,
-  });
-  section.addEventListener("pointerleave", handlePointerLeave, {
-    passive: true,
-  });
-}
+    if (!prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
+      section.addEventListener("pointermove", handlePointerMove, {
+        passive: true,
+      });
+      section.addEventListener("pointerleave", handlePointerLeave, {
+        passive: true,
+      });
+    }
 
-return () => {
-  section.removeEventListener("pointermove", handlePointerMove);
-  section.removeEventListener("pointerleave", handlePointerLeave);
-  ambientTween?.kill();
-  glowTween?.kill();
-  reflectTween?.kill();
-  ctx.revert();
-};
+    return () => {
+      section.removeEventListener("pointermove", handlePointerMove);
+      section.removeEventListener("pointerleave", handlePointerLeave);
+      ambientTween?.kill();
+      glowTween?.kill();
+      reflectTween?.kill();
+      ctx.revert();
+    };
   }, []);
 
-return (
-  <section
-    ref={sectionRef}
-    id="top"
-    aria-label="Richman Associates — UAE Business Advisory"
-    className="relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden bg-[#190C20] text-[#F5EFE7] lg:h-[100svh] lg:min-h-[680px]"
-  >
-    {/* Seamless pixel-matched plum twilight backdrop for ultra-wide viewports (> 16:9) & mobile sky */}
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0"
-      style={{ backgroundImage: SEAMLESS_PLUM_BACKDROP }}
-    />
+  return (
+    <section
+      ref={sectionRef}
+      id="top"
+      aria-label="Richman Associates — UAE Business Advisory"
+      className="relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden bg-[#190C20] text-[#F5EFE7] lg:h-[100svh] lg:min-h-[680px]"
+    >
+      {/* Seamless pixel-matched plum twilight backdrop for ultra-wide viewports (> 16:9) & mobile sky */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{ backgroundImage: SEAMLESS_PLUM_BACKDROP }}
+      />
 
-    {/* ========================================================================
+      {/* ========================================================================
           DESKTOP (>= 1024px): UNZOOMED 16:9 ARCHITECTURAL STAGE
           Keeps exact 1672x941 aspect ratio so 100% of the R, surrounding skyline,
           Burj Khalifa, businessman + legs + floor reflection stay visible without
           excessive cover-cropping, AND pixel-locks the "Richman Associates"
           headline subtly behind the upper edge of the concrete R.
          ======================================================================== */}
-    <div className="pointer-events-none absolute inset-0 z-10 hidden items-end justify-center overflow-hidden lg:flex">
-      <div
-        ref={stageParallaxRef}
-        className="relative flex h-full w-full items-end justify-center will-change-transform"
-      >
+      <div className="pointer-events-none absolute inset-0 z-10 hidden items-end justify-center overflow-hidden lg:flex">
         <div
-          ref={stageAmbientRef}
+          ref={stageParallaxRef}
           className="relative flex h-full w-full items-end justify-center will-change-transform"
         >
           <div
-            ref={stageCameraRef}
-            className="relative aspect-[1672/941] h-[90%] shrink-0 will-change-transform xl:h-[91%]"
-            style={{
-              WebkitMaskImage:
-                "linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)",
-              maskImage:
-                "linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)",
-            }}
+            ref={stageAmbientRef}
+            className="relative flex h-full w-full items-end justify-center will-change-transform"
           >
-            {/* Layer 1 (z-10): Untouched high-resolution background image */}
+            <div
+              ref={stageCameraRef}
+              className="relative aspect-[1672/941] h-[90%] shrink-0 will-change-transform xl:h-[91%]"
+              style={{
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)",
+                maskImage:
+                  "linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)",
+              }}
+            >
+              {/* Layer 1 (z-10): Untouched high-resolution background image */}
+              <Image
+                src={HERO_ARCHITECTURAL_R_IMAGE}
+                alt="Monumental architectural concrete letter R framing the Dubai skyline and Burj Khalifa with an executive standing on a reflective stone floor under a plum twilight sky"
+                fill
+                priority
+                unoptimized
+                sizes="100vw"
+                className="object-fill"
+              />
+
+              {/* Soft top sky seam blend for zoomed-out 91% desktop stage */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 z-10 h-14 bg-gradient-to-b from-[#230B25] via-[#230B25]/45 to-transparent"
+              />
+
+              {/* Subtle warm inner-R atmospheric light & glossy floor reflection */}
+              <div
+                ref={innerGlowRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 mix-blend-soft-light will-change-transform"
+                style={{
+                  background:
+                    "radial-gradient(32% 38% at 54% 52%, rgba(198, 161, 91, 0.42) 0%, rgba(245, 239, 231, 0.12) 48%, rgba(25, 12, 32, 0) 76%)",
+                }}
+              />
+              <div
+                ref={floorReflectRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[18%] mix-blend-soft-light will-change-transform"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(198, 161, 91, 0) 0%, rgba(198, 161, 91, 0.18) 50%, rgba(245, 239, 231, 0.1) 100%)",
+                }}
+              />
+
+              {/* Layer 2 (z-20): Main Headline — Bigger, thicker logo-matched Cinzel Roman serif on ONE SINGLE LINE, anchored solidly while the foreground R & image shift smoothly */}
+              <div
+                ref={brandHeadlineRef}
+                className="pointer-events-none absolute inset-x-0 bottom-[71.9%] z-20 flex justify-center will-change-transform"
+              >
+                <div ref={brandAnchorRef} className="will-change-transform">
+                  <h1
+                    style={{ fontFamily: "var(--font-cinzel), Georgia, serif" }}
+                    className="rma-brand-title whitespace-nowrap font-bold uppercase leading-[0.9] tracking-[-0.02em] text-[clamp(52px,9.2svh,122px)]"
+                  >
+                    <span className="text-[#F5EFE7] drop-shadow-[0_6px_26px_rgba(25,12,32,0.5)]">
+                      <span className="text-[1.12em]">R</span>ichman
+                    </span>{" "}
+                    <span className="bg-gradient-to-r from-[#E6CA88] via-[#C6A15B] to-[#D8B872] bg-clip-text text-transparent drop-shadow-[0_6px_26px_rgba(25,12,32,0.42)]">
+                      Associates
+                    </span>
+                  </h1>
+                </div>
+              </div>
+
+              {/* Layer 3 (z-30): Pixel-locked upper concrete R cap overlapping lower ~18% of the headline */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-30"
+                style={{ clipPath: UPPER_R_CLIP_PATH }}
+              >
+                <Image
+                  src={HERO_ARCHITECTURAL_R_IMAGE}
+                  alt=""
+                  fill
+                  priority
+                  unoptimized
+                  sizes="100vw"
+                  className="object-fill"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Minimal directional readability edges on desktop (keeps R, skyline & textures sharp) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 hidden h-24 bg-gradient-to-b from-[#190C20]/50 via-[#190C20]/15 to-transparent lg:block"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 hidden h-24 bg-gradient-to-t from-[#190C20]/70 via-[#190C20]/25 to-transparent lg:block"
+      />
+
+      {/* Scroll-driven transition veil toward next section */}
+      <div
+        ref={scrollVeilRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-30 bg-[#190C20] opacity-0"
+      />
+
+      {/* Opening Curtain: Deep Plum (#190C20) lifts cleanly on load */}
+      <div
+        ref={curtainRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-50 bg-[#190C20]"
+      />
+
+      {/* ========================================================================
+          MOBILE & TABLET ARCHITECTURAL STAGE (< 1024px: 360px, 390px, 768px)
+          Preserves complete architectural R, Burj Khalifa, surrounding skyline,
+          and executive figure without excessive vertical cover-cropping.
+         ======================================================================== */}
+      <div className="relative z-20 w-full bg-[#230B25] pt-[74px] sm:pt-[82px] lg:hidden">
+        <div className="relative flex w-full justify-center overflow-hidden">
+          <div className="relative aspect-[1672/941] w-full max-w-none shrink-0">
+            {/* Mobile/Tablet Layer 1: High-res architectural R & Dubai skyline (100% unzoomed width) */}
             <Image
               src={HERO_ARCHITECTURAL_R_IMAGE}
               alt="Monumental architectural concrete letter R framing the Dubai skyline and Burj Khalifa with an executive standing on a reflective stone floor under a plum twilight sky"
@@ -550,162 +660,52 @@ return (
               className="object-fill"
             />
 
-            {/* Soft top sky seam blend for zoomed-out 91% desktop stage */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 z-10 h-14 bg-gradient-to-b from-[#230B25] via-[#230B25]/45 to-transparent"
-            />
-
-            {/* Subtle warm inner-R atmospheric light & glossy floor reflection */}
-            <div
-              ref={innerGlowRef}
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 mix-blend-soft-light will-change-transform"
-              style={{
-                background:
-                  "radial-gradient(32% 38% at 54% 52%, rgba(198, 161, 91, 0.42) 0%, rgba(245, 239, 231, 0.12) 48%, rgba(25, 12, 32, 0) 76%)",
-              }}
-            />
-            <div
-              ref={floorReflectRef}
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-[18%] mix-blend-soft-light will-change-transform"
-              style={{
-                background:
-                  "linear-gradient(180deg, rgba(198, 161, 91, 0) 0%, rgba(198, 161, 91, 0.18) 50%, rgba(245, 239, 231, 0.1) 100%)",
-              }}
-            />
-
-            {/* Layer 2 (z-20): Main Headline — Bigger, thicker logo-matched Cinzel Roman serif on ONE SINGLE LINE, anchored solidly while the foreground R & image shift smoothly */}
-            <div
-              ref={brandHeadlineRef}
-              className="pointer-events-none absolute inset-x-0 bottom-[71.9%] z-20 flex justify-center will-change-transform"
-            >
-                <div ref={brandAnchorRef} className="will-change-transform">
-                <h1
-                  style={{ fontFamily: "var(--font-cinzel), Georgia, serif" }}
-                  className="rma-brand-title whitespace-nowrap font-bold uppercase leading-[0.9] tracking-[0.035em] text-[clamp(52px,9.2svh,122px)]"
-                >
-                  <span className="text-[#F5EFE7] drop-shadow-[0_6px_26px_rgba(25,12,32,0.5)]">
-                    <span className="text-[1.12em]">R</span>ichman
-                  </span>{" "}
-                  <span className="bg-gradient-to-r from-[#E6CA88] via-[#C6A15B] to-[#D8B872] bg-clip-text text-transparent drop-shadow-[0_6px_26px_rgba(25,12,32,0.42)]">
-                    Associates
-                  </span>
-                </h1>
+            {/* Mobile/Tablet Layer 2: Bigger, thicker logo-matched Cinzel Roman serif single-line "Richman Associates" subtly behind upper concrete R */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-[71.9%] z-20 flex justify-center">
+              <p
+                style={{ fontFamily: "var(--font-cinzel), Georgia, serif" }}
+                className="rma-brand-title whitespace-nowrap font-bold uppercase leading-[0.9] tracking-[-0.02em] text-[clamp(24px,6.8vw,54px)]"
+              >
+                <span className="text-[#F5EFE7] drop-shadow-[0_4px_16px_rgba(25,12,32,0.5)]">
+                  <span className="text-[1.12em]">R</span>ichman
+                </span>{" "}
+                <span className="bg-gradient-to-r from-[#E6CA88] via-[#C6A15B] to-[#D8B872] bg-clip-text text-transparent">
+                  Associates
+                </span>
+              </p>
             </div>
-          </div>
 
-          {/* Layer 3 (z-30): Pixel-locked upper concrete R cap overlapping lower ~18% of the headline */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-30"
-            style={{ clipPath: UPPER_R_CLIP_PATH }}
-          >
-            <Image
-              src={HERO_ARCHITECTURAL_R_IMAGE}
-              alt=""
-              fill
-              priority
-              unoptimized
-              sizes="100vw"
-              className="object-fill"
+            {/* Mobile/Tablet Layer 3: Upper concrete R cap overlapping bottom edge of headline */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-30"
+              style={{ clipPath: UPPER_R_CLIP_PATH }}
+            >
+              <Image
+                src={HERO_ARCHITECTURAL_R_IMAGE}
+                alt=""
+                fill
+                priority
+                unoptimized
+                sizes="100vw"
+                className="object-fill"
+              />
+            </div>
+
+            {/* Soft top & bottom seam blends into the plum sky & floor deck */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 z-30 h-10 bg-gradient-to-b from-[#230B25] to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-14 bg-gradient-to-t from-[#190C20] to-transparent"
             />
           </div>
         </div>
       </div>
-    </div>
-  </div>
 
-      {/* Minimal directional readability edges on desktop (keeps R, skyline & textures sharp) */ }
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-20 hidden h-24 bg-gradient-to-b from-[#190C20]/50 via-[#190C20]/15 to-transparent lg:block"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 hidden h-24 bg-gradient-to-t from-[#190C20]/70 via-[#190C20]/25 to-transparent lg:block"
-      />
-
-{/* Scroll-driven transition veil toward next section */ }
-<div
-  ref={scrollVeilRef}
-  aria-hidden="true"
-  className="pointer-events-none absolute inset-0 z-30 bg-[#190C20] opacity-0"
-/>
-
-{/* Opening Curtain: Deep Plum (#190C20) lifts cleanly on load */ }
-<div
-  ref={curtainRef}
-  aria-hidden="true"
-  className="pointer-events-none absolute inset-0 z-50 bg-[#190C20]"
-/>
-
-{/* ========================================================================
-          MOBILE & TABLET ARCHITECTURAL STAGE (< 1024px: 360px, 390px, 768px)
-          Preserves complete architectural R, Burj Khalifa, surrounding skyline,
-          and executive figure without excessive vertical cover-cropping.
-         ======================================================================== */}
-<div className="relative z-20 w-full bg-[#230B25] pt-[74px] sm:pt-[82px] lg:hidden">
-  <div className="relative flex w-full justify-center overflow-hidden">
-    <div className="relative aspect-[1672/941] w-full max-w-none shrink-0">
-      {/* Mobile/Tablet Layer 1: High-res architectural R & Dubai skyline (100% unzoomed width) */}
-      <Image
-        src={HERO_ARCHITECTURAL_R_IMAGE}
-        alt="Monumental architectural concrete letter R framing the Dubai skyline and Burj Khalifa with an executive standing on a reflective stone floor under a plum twilight sky"
-        fill
-        priority
-        unoptimized
-        sizes="100vw"
-        className="object-fill"
-      />
-
-      {/* Mobile/Tablet Layer 2: Bigger, thicker logo-matched Cinzel Roman serif single-line "Richman Associates" subtly behind upper concrete R */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-[71.9%] z-20 flex justify-center">
-        <p
-          style={{ fontFamily: "var(--font-cinzel), Georgia, serif" }}
-          className="rma-brand-title whitespace-nowrap font-bold uppercase leading-[0.9] tracking-[0.035em] text-[clamp(24px,6.8vw,54px)]"
-        >
-            <span className="text-[#F5EFE7] drop-shadow-[0_4px_16px_rgba(25,12,32,0.5)]">
-              <span className="text-[1.12em]">R</span>ichman
-            </span>{" "}
-              <span className="bg-gradient-to-r from-[#E6CA88] via-[#C6A15B] to-[#D8B872] bg-clip-text text-transparent">
-                Associates
-              </span>
-        </p>
-      </div>
-
-      {/* Mobile/Tablet Layer 3: Upper concrete R cap overlapping bottom edge of headline */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-30"
-        style={{ clipPath: UPPER_R_CLIP_PATH }}
-      >
-        <Image
-          src={HERO_ARCHITECTURAL_R_IMAGE}
-          alt=""
-          fill
-          priority
-          unoptimized
-          sizes="100vw"
-          className="object-fill"
-        />
-      </div>
-
-      {/* Soft top & bottom seam blends into the plum sky & floor deck */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-30 h-10 bg-gradient-to-b from-[#230B25] to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-14 bg-gradient-to-t from-[#190C20] to-transparent"
-      />
-    </div>
-  </div>
-</div>
-
-{/* ========================================================================
+      {/* ========================================================================
           FOREGROUND CONTENT CONTAINER (Three-Zone Desktop + Structured Tablet/Mobile Deck)
          ======================================================================== */}
       <div className="rma-container relative z-40 flex flex-1 flex-col justify-between bg-[#190C20] pt-6 pb-8 md:pt-7 md:pb-8 lg:bg-transparent lg:pt-[clamp(140px,22svh,215px)] lg:pb-[clamp(16px,2.4svh,26px)]">
@@ -718,82 +718,82 @@ return (
           >
 
 
-                  <h2 className="text-[27px] font-semibold leading-[1.16] tracking-[-0.025em] text-[#F5EFE7] drop-shadow-[0_4px_16px_rgba(25,12,32,0.5)] sm:text-[32px] md:text-[30px] lg:text-[clamp(22px,1.95vw,33px)] lg:leading-[1.15]">
-                    {LEFT_HEADLINE_LINES.map((line) => (
-                      <span key={line.text} className="block overflow-hidden pb-0.5">
-                        <span className="rma-left-line block">
-                          {line.text}
-                          {line.highlightUae && (
-                            <span className="text-[#C6A15B]">UAE.</span>
-                          )}
-                        </span>
-                      </span>
-            ))}
-          </h2>
+            <h2 className="text-[27px] font-semibold leading-[1.16] tracking-[-0.025em] text-[#F5EFE7] drop-shadow-[0_4px_16px_rgba(25,12,32,0.5)] sm:text-[32px] md:text-[30px] lg:text-[clamp(22px,1.95vw,33px)] lg:leading-[1.15]">
+              {LEFT_HEADLINE_LINES.map((line) => (
+                <span key={line.text} className="block overflow-hidden pb-0.5">
+                  <span className="rma-left-line block">
+                    {line.text}
+                    {line.highlightUae && (
+                      <span className="text-[#C6A15B]">UAE.</span>
+                    )}
+                  </span>
+                </span>
+              ))}
+            </h2>
 
-                  {/* Action Buttons */}
+            {/* Action Buttons */}
             <div className="mt-6 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center md:justify-start lg:flex-col lg:items-start 2xl:flex-row 2xl:items-center">
-                  <a
-                    href="#calculator"
-                    className="rma-left-cta group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#B38A3E] via-[#C6A15B] to-[#D9BC7A] px-6 py-2.5 text-[14px] font-semibold tracking-[0.01em] text-[#190C20] shadow-[0_12px_28px_rgba(25,12,32,0.42)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A15B] md:min-h-[42px] md:px-5 md:text-[13.5px] xl:min-h-[44px] xl:px-5.5 xl:text-[14px]"
-                  >
-                    <span className="whitespace-nowrap">Start Your Business</span>
-                    <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-[#190C20] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                    />
-        </a>
+              <a
+                href="#calculator"
+                className="rma-left-cta group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#B38A3E] via-[#C6A15B] to-[#D9BC7A] px-6 py-2.5 text-[14px] font-semibold tracking-[0.01em] text-[#190C20] shadow-[0_12px_28px_rgba(25,12,32,0.42)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A15B] md:min-h-[42px] md:px-5 md:text-[13.5px] xl:min-h-[44px] xl:px-5.5 xl:text-[14px]"
+              >
+                <span className="whitespace-nowrap">Start Your Business</span>
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0 text-[#190C20] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
 
               <a
                 href="#why-dubai"
                 className="rma-left-cta group inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-full border border-[#F5EFE7]/25 bg-[#190C20]/45 px-5 py-2.5 text-[14px] font-medium tracking-[0.01em] text-[#F5EFE7] backdrop-blur-md transition-all duration-300 hover:border-[#C6A15B]/80 hover:bg-[#190C20]/70 hover:text-[#C6A15B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A15B] md:min-h-[42px] md:px-4.5 md:py-2 md:text-[13.5px] xl:min-h-[44px] xl:px-5 xl:text-[14px]"
               >
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#C6A15B]/70 bg-[#C6A15B]/15 transition-colors duration-300 group-hover:bg-[#C6A15B]">
-                    <Play
-                      className="h-2.5 w-2.5 translate-x-[0.5px] fill-[#C6A15B] text-[#C6A15B] transition-colors group-hover:fill-[#190C20] group-hover:text-[#190C20]"
-                      aria-hidden="true"
-                    />
-                  </span>
-                  <span className="whitespace-nowrap">Watch Overview</span>
-              </a>
-    </div>
-  </div>
-
-        {/* CENTRE ZONE (~53% desktop width) — Dedicated Unobstructed Architectural R, Burj Khalifa & Businessman */}
-        <div aria-hidden="true" className="hidden lg:block" />
-
-        {/* RIGHT ZONE (~22% desktop width) — Hidden on mobile (< 768px), vertically aligned on tablet & desktop */}
-        <div
-          ref={rightCardsRef}
-          className="hidden md:flex md:flex-col md:items-end md:gap-3 lg:gap-3.5 lg:pr-3 xl:pr-4 will-change-transform"
-        >
-          {SERVICE_CARDS.map((card) => {
-            const Icon = card.icon;
-            return (
-              <a
-                key={card.title}
-                href={card.href}
-                className="rma-service-card group flex w-full items-center gap-3 rounded-2xl border border-[#F5EFE7]/18 bg-[#190C20]/50 px-3.5 py-3 shadow-[0_14px_34px_rgba(12,4,18,0.38)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C6A15B]/75 hover:bg-[#190C20]/72 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A15B] md:max-w-[280px] lg:max-w-[232px] lg:gap-3.5 lg:px-4 lg:py-3.5 lg:hover:translate-y-0 lg:hover:-translate-x-1 xl:max-w-[248px]"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#C6A15B]/40 bg-[#352047]/70 text-[#C6A15B] transition-colors duration-300 group-hover:border-[#C6A15B] group-hover:bg-[#C6A15B] group-hover:text-[#190C20] lg:h-10 lg:w-10">
-                  <Icon
-                    className="h-[17px] w-[17px] lg:h-[18px] lg:w-[18px]"
-                    strokeWidth={1.75}
+                  <Play
+                    className="h-2.5 w-2.5 translate-x-[0.5px] fill-[#C6A15B] text-[#C6A15B] transition-colors group-hover:fill-[#190C20] group-hover:text-[#190C20]"
                     aria-hidden="true"
                   />
                 </span>
-                <span className="min-w-0 flex-1 truncate text-[13px] font-medium leading-[18px] tracking-[-0.01em] text-[#F5EFE7] lg:text-[13.5px] xl:text-[14px]">
-                  {card.title}
-                </span>
-                <ArrowUpRight
-                  className="h-3.5 w-3.5 shrink-0 text-[#F5EFE7]/45 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C6A15B] lg:h-4 lg:w-4"
-                  aria-hidden="true"
-                />
+                <span className="whitespace-nowrap">Watch Overview</span>
               </a>
-            );
-          })}
+            </div>
+          </div>
+
+          {/* CENTRE ZONE (~53% desktop width) — Dedicated Unobstructed Architectural R, Burj Khalifa & Businessman */}
+          <div aria-hidden="true" className="hidden lg:block" />
+
+          {/* RIGHT ZONE (~22% desktop width) — Hidden on mobile (< 768px), vertically aligned on tablet & desktop */}
+          <div
+            ref={rightCardsRef}
+            className="hidden md:flex md:flex-col md:items-end md:gap-3 lg:gap-3.5 lg:pr-3 xl:pr-4 will-change-transform"
+          >
+            {SERVICE_CARDS.map((card) => {
+              const Icon = card.icon;
+              return (
+                <a
+                  key={card.title}
+                  href={card.href}
+                  className="rma-service-card group flex w-full items-center gap-3 rounded-2xl border border-[#F5EFE7]/18 bg-[#190C20]/50 px-3.5 py-3 shadow-[0_14px_34px_rgba(12,4,18,0.38)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C6A15B]/75 hover:bg-[#190C20]/72 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A15B] md:max-w-[280px] lg:max-w-[232px] lg:gap-3.5 lg:px-4 lg:py-3.5 lg:hover:translate-y-0 lg:hover:-translate-x-1 xl:max-w-[248px]"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#C6A15B]/40 bg-[#352047]/70 text-[#C6A15B] transition-colors duration-300 group-hover:border-[#C6A15B] group-hover:bg-[#C6A15B] group-hover:text-[#190C20] lg:h-10 lg:w-10">
+                    <Icon
+                      className="h-[17px] w-[17px] lg:h-[18px] lg:w-[18px]"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <span className="min-w-0 flex-1 truncate text-[13px] font-medium leading-[18px] tracking-[-0.01em] text-[#F5EFE7] lg:text-[13.5px] xl:text-[14px]">
+                    {card.title}
+                  </span>
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 shrink-0 text-[#F5EFE7]/45 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C6A15B] lg:h-4 lg:w-4"
+                    aria-hidden="true"
+                  />
+                </a>
+              );
+            })}
+          </div>
         </div>
-      </div>
 
         {/* DEDICATED BOTTOM CONTENT AREA — Statistics Left + Scroll to Explore Right (clear of WhatsApp button & businessman) */}
         <div
@@ -839,21 +839,21 @@ return (
             </div>
           </div>
 
-              {/* Bottom-Right: Circular Downward Arrow + Scroll to Explore (clear of fixed bottom-5 right-5 WhatsApp widget) */}
-              <a
-                href="#why-dubai"
-                className="rma-scroll-cue group hidden items-center gap-2.5 self-end pr-[74px] text-[11px] font-medium uppercase tracking-[0.18em] text-[#F5EFE7]/85 transition-colors duration-300 hover:text-[#C6A15B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A15B] sm:inline-flex lg:gap-3 lg:pr-[78px] lg:text-[11.5px]"
-              >
-                <span className="whitespace-nowrap">Scroll to Explore</span>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#F5EFE7]/30 bg-[#190C20]/45 backdrop-blur-sm transition-all duration-300 group-hover:border-[#C6A15B] group-hover:bg-[#190C20]/75 lg:h-10 lg:w-10">
-                  <ArrowDown
-                    className="h-4 w-4 text-[#C6A15B] transition-transform duration-300 group-hover:translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </span>
-            </a>
-          </div>
+          {/* Bottom-Right: Circular Downward Arrow + Scroll to Explore (clear of fixed bottom-5 right-5 WhatsApp widget) */}
+          <a
+            href="#why-dubai"
+            className="rma-scroll-cue group hidden items-center gap-2.5 self-end pr-[74px] text-[11px] font-medium uppercase tracking-[0.18em] text-[#F5EFE7]/85 transition-colors duration-300 hover:text-[#C6A15B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A15B] sm:inline-flex lg:gap-3 lg:pr-[78px] lg:text-[11.5px]"
+          >
+            <span className="whitespace-nowrap">Scroll to Explore</span>
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#F5EFE7]/30 bg-[#190C20]/45 backdrop-blur-sm transition-all duration-300 group-hover:border-[#C6A15B] group-hover:bg-[#190C20]/75 lg:h-10 lg:w-10">
+              <ArrowDown
+                className="h-4 w-4 text-[#C6A15B] transition-transform duration-300 group-hover:translate-y-0.5"
+                aria-hidden="true"
+              />
+            </span>
+          </a>
         </div>
-  </section>
+      </div>
+    </section>
   );
 }
