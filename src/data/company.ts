@@ -45,14 +45,14 @@ export const COMPANY = {
 
 export const VERIFIED_ECOSYSTEM_LOGOS = [
   {
-    name: "RAK Innovation City",
-    src: "/images/partners/innovation-city.png",
-    category: "Innovation Free Zone",
-  },
-  {
     name: "Dubai Economy (DET)",
     src: "/images/partners/dubai-economy.png",
     category: "Government Authority",
+  },
+  {
+    name: "RAK Innovation City",
+    src: "/images/partners/innovation-city.png",
+    category: "Innovation Free Zone",
   },
   {
     name: "DMCC",

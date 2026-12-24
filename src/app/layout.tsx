@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Manrope } from "next/font/google";
+import { Bodoni_Moda, Cinzel, Manrope } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Navbar } from "@/components/navigation/Navbar";
@@ -14,6 +14,13 @@ const bodoniModa = Bodoni_Moda({
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-bodoni",
+  display: "swap",
+});
+
+const cinzel = Cinzel({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-cinzel",
   display: "swap",
 });
 
@@ -68,7 +75,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${bodoniModa.variable} ${manrope.variable} ${plusJakartaSans.variable}`}>
+    <html lang="en" className={`${bodoniModa.variable} ${cinzel.variable} ${manrope.variable} ${plusJakartaSans.variable}`}>
       <body className="flex min-h-screen flex-col bg-white text-ink antialiased">
         <script
           type="application/ld+json"
