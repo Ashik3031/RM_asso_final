@@ -5,15 +5,15 @@ import Image from "next/image";
 import { AnimatedEmblem } from "./AnimatedEmblem";
 import "./partners.css";
 
-// x / y = card centre on the desktop stage, in %.
+// x / y = card centre on the desktop stage, in % (symmetric 3-left / 3-right arc).
 const PARTNERS = [
   {
     name: "Richman Associate",
     logo: "/images/partners/richman-associate.jpg",
     bg: "#241421",
     light: false,
-    x: 22,
-    y: 12,
+    x: 20,
+    y: 17,
   },
   {
     name: "FOB Media",
@@ -21,31 +21,23 @@ const PARTNERS = [
     bg: "#FED604",
     light: true,
     x: 10,
-    y: 37,
+    y: 50,
   },
   {
-    name: "360 Accounting",
-    logo: "/images/partners/360-accounting.jpg",
+    name: "For Ur Business",
+    logo: "/images/partners/for-ur-business.jpg",
     bg: "#FFFFFF",
     light: true,
-    x: 10,
-    y: 63,
-  },
-  {
-    name: "Start A Company",
-    logo: "/images/partners/start-a-company.jpg",
-    bg: "#041B11",
-    light: false,
-    x: 22,
-    y: 88,
+    x: 20,
+    y: 83,
   },
   {
     name: "Richman Advisory",
     logo: "/images/partners/richman-advisory.jpg",
     bg: "#0B1727",
     light: false,
-    x: 78,
-    y: 12,
+    x: 80,
+    y: 17,
   },
   {
     name: "Rising Minds",
@@ -53,23 +45,15 @@ const PARTNERS = [
     bg: "#001D7B",
     light: false,
     x: 90,
-    y: 37,
-  },
-  {
-    name: "For Ur Business",
-    logo: "/images/partners/for-ur-business.jpg",
-    bg: "#FFFFFF",
-    light: true,
-    x: 90,
-    y: 63,
+    y: 50,
   },
   {
     name: "Richman Interiors",
     logo: "/images/partners/richman-interiors.jpg",
     bg: "#F5F1EE",
     light: true,
-    x: 78,
-    y: 88,
+    x: 80,
+    y: 83,
   },
 ];
 
@@ -90,7 +74,7 @@ function PartnerCard({
   return (
     <div
       style={{ backgroundColor: bg }}
-      className="relative aspect-square w-full overflow-hidden rounded-xl border border-[#BB954E]/40 shadow-[0_10px_24px_rgba(0,0,0,0.32)] transition duration-300 hover:-translate-y-1 hover:scale-[1.04] hover:border-[#BB954E] lg:group-data-[play=true]/rmp:animate-[rmp-hit_4.8s_ease_calc(4.4s+var(--i)*0.6s)_infinite]"
+      className="relative aspect-square w-full overflow-hidden rounded-xl border border-[#BB954E]/40 shadow-[0_10px_24px_rgba(0,0,0,0.32)] transition duration-300 hover:-translate-y-1 hover:scale-[1.04] hover:border-[#BB954E] lg:group-data-[play=true]/rmp:animate-[rmp-hit_3.6s_ease_calc(4.4s+var(--i)*0.6s)_infinite]"
     >
       {!loaded && (
         <span
@@ -169,7 +153,7 @@ export function PartnersSection() {
                   <path d={d} className="stroke-[#BB954E]/20 stroke-1" />
                   <path
                     d={d}
-                    className="stroke-[#E7CB8B] stroke-2 opacity-0 [stroke-dasharray:48_1000] [stroke-dashoffset:48] [stroke-linecap:round] group-data-[play=true]/rmp:animate-[rmp-pulse_4.8s_linear_calc(3.4s+var(--i)*0.6s)_infinite]"
+                    className="stroke-[#E7CB8B] stroke-2 opacity-0 [stroke-dasharray:48_1000] [stroke-dashoffset:48] [stroke-linecap:round] group-data-[play=true]/rmp:animate-[rmp-pulse_3.6s_linear_calc(3.4s+var(--i)*0.6s)_infinite]"
                   />
                 </g>
               );
@@ -191,7 +175,7 @@ export function PartnersSection() {
             </span>
           </button>
 
-          <ul className="m-0 grid list-none grid-cols-2 justify-items-center gap-3 p-0 sm:grid-cols-4 lg:block">
+          <ul className="m-0 grid list-none grid-cols-2 justify-items-center gap-3 p-0 sm:grid-cols-3 lg:block">
             {PARTNERS.map((p, i) => (
               <li
                 key={p.name}

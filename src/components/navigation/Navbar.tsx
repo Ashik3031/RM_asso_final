@@ -20,7 +20,6 @@ import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
   const prefersReduced = useReducedMotion();
 
   const [scrolled, setScrolled] = useState(false);
@@ -105,7 +104,7 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
-  const isTransparent = isHome && !scrolled && !openMenu && !mobileOpen;
+  const isTransparent = !scrolled && !openMenu && !mobileOpen;
   const isNavbarVisible = visible || Boolean(openMenu) || mobileOpen;
 
   const isItemActive = (item: NavItem) => {
@@ -141,7 +140,7 @@ export function Navbar() {
           "fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out motion-reduce:transition-none",
           isTransparent
             ? "border-0 bg-transparent shadow-none"
-            : "border-b border-white/10 bg-[#0B0A10]/95 shadow-[0_8px_30px_rgba(0,0,0,0.3)] backdrop-blur-md",
+            : "border-b border-white/12 bg-[#1E062A]/95 shadow-[0_8px_30px_rgba(25,5,31,0.34)] backdrop-blur-md",
           isNavbarVisible
             ? "translate-y-0 opacity-100"
             : "-translate-y-full opacity-0 pointer-events-none focus-within:translate-y-0 focus-within:opacity-100 focus-within:pointer-events-auto"
@@ -172,7 +171,7 @@ export function Navbar() {
             aria-label="Primary"
             className="hidden min-w-0 flex-1 items-center justify-center lg:flex"
           >
-            <ul className="flex items-center lg:gap-2.5 min-[1140px]:gap-3.5 xl:gap-4.5 min-[1360px]:gap-5.5 min-[1480px]:gap-7 2xl:gap-9">
+            <ul className="flex items-center lg:gap-2 min-[1140px]:gap-2.5 xl:gap-3.5 min-[1360px]:gap-4 min-[1480px]:gap-5 2xl:gap-6">
               {PRIMARY_NAV.map((item) => {
                 const active = isItemActive(item);
                 const hasMega = Boolean(item.megaMenu);
@@ -390,7 +389,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="fixed inset-x-0 top-[72px] bottom-0 z-40 flex flex-col overflow-y-auto border-t border-white/10 bg-gradient-to-b from-[#13061B] via-[#170821] to-[#0D0612] text-white backdrop-blur-xl sm:top-[80px] lg:hidden"
+            className="fixed inset-x-0 top-[72px] bottom-0 z-40 flex flex-col overflow-y-auto border-t border-white/12 bg-gradient-to-b from-[#20072E] via-[#2B0D3D] to-[#1A0525] text-white backdrop-blur-xl sm:top-[80px] lg:hidden"
           >
             <div className="rma-container flex flex-1 flex-col justify-between py-5 pb-10">
               <nav

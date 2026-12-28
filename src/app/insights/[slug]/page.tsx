@@ -1,14 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Calendar,
+  ChevronRight,
+  Clock,
+  MessageSquare,
+} from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { articleSchema, breadcrumbSchema } from "@/lib/schema";
 import { ALL_INSIGHTS, getInsightBySlug } from "@/data/insights";
+import { COMPANY } from "@/data/company";
+import { PAGE_IMAGES } from "@/data/page-images";
 import { formatDate } from "@/lib/utils";
-import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { ConsultationForm } from "@/components/forms/ConsultationForm";
-import { FinalCtaSection } from "@/components/shared/FinalCtaSection";
+import { FormationReveal } from "@/components/formation/FormationMotion";
 
 export function generateStaticParams() {
   return ALL_INSIGHTS.map((p) => ({ slug: p.slug }));
@@ -64,131 +72,214 @@ export default async function InsightArticlePage({
   ];
 
   return (
-    <>
+    <div className="rma-home-theme selection:bg-gold selection:text-plum-deep">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Article Header */}
-      <section className="bg-gradient-dark-primary pt-28 pb-14 text-white sm:pt-32 sm:pb-16">
-        <div className="rma-container">
-          <div className="max-w-4xl">
-          <Breadcrumb
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Insights", href: "/insights" },
-              { label: post.categoryName, href: `/insights/category/${post.category}` },
-              { label: post.title },
-            ]}
-            tone="dark"
-          />
+      {/* Centered Full-Bleed Image Editorial Header */}
+      <section className="relative overflow-hidden bg-[#220831] pt-[112px] pb-14 text-white sm:pt-[126px] sm:pb-16">
+        <Image
+          src={post.featuredImage || PAGE_IMAGES.insightsHero}
+          alt={post.featuredImageAlt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center opacity-35"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_65%_at_50%_45%,rgba(44,13,62,0.78)_0%,rgba(28,7,40,0.92)_100%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#210730] to-transparent"
+        />
 
-          <div className="flex flex-wrap items-center gap-3 text-xs text-white/80">
-            <Link
-              href={`/insights/category/${post.category}`}
-              className="rounded bg-gold px-2.5 py-1 font-bold text-navy"
+        <div className="rma-container relative z-10 flex flex-col items-center text-center">
+          <FormationReveal className="flex max-w-4xl flex-col items-center">
+            <nav
+              aria-label="Breadcrumb"
+              className="mb-5 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-white/15 bg-[#2A0D3B]/65 px-4 py-1.5 text-[12px] font-medium text-lavender/90 backdrop-blur-md"
             >
-              {post.categoryName}
-            </Link>
-            <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-              <time dateTime={post.date}>{formatDate(post.date)}</time>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-              {post.readingMinutes} min read
-            </span>
-          </div>
+              <Link href="/" className="transition-colors hover:text-gold-soft">
+                Home
+              </Link>
+              <ChevronRight
+                className="h-3.5 w-3.5 text-gold-soft/60"
+                aria-hidden="true"
+              />
+              <Link
+                href="/insights"
+                className="transition-colors hover:text-gold-soft"
+              >
+                Insights
+              </Link>
+              <ChevronRight
+                className="h-3.5 w-3.5 text-gold-soft/60"
+                aria-hidden="true"
+              />
+              <Link
+                href={`/insights/category/${post.category}`}
+                className="text-gold-soft transition-colors hover:text-gold"
+              >
+                {post.categoryName}
+              </Link>
+            </nav>
 
-          <h1 className="mt-4 font-heading text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.625rem]">
-            {post.title}
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-lavender">
-            {post.excerpt}
-          </p>
-          </div>
+            <div className="flex flex-wrap items-center justify-center gap-3 text-[12.5px] text-lavender/90">
+              <Link
+                href={`/insights/category/${post.category}`}
+                className="rounded-full bg-gold px-3.5 py-1 text-[11.5px] font-semibold text-plum-deep"
+              >
+                {post.categoryName}
+              </Link>
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar
+                  className="h-3.5 w-3.5 text-gold-soft"
+                  aria-hidden="true"
+                />
+                <time dateTime={post.date}>{formatDate(post.date)}</time>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock
+                  className="h-3.5 w-3.5 text-gold-soft"
+                  aria-hidden="true"
+                />
+                {post.readingMinutes} min read
+              </span>
+            </div>
+
+            <h1 className="mt-5 text-balance text-[30px] font-semibold leading-[1.14] tracking-[-0.025em] text-white sm:text-[40px] lg:text-[46px]">
+              {post.title}
+            </h1>
+            <p className="mt-4 max-w-2xl text-pretty text-[16px] leading-[1.7] text-lavender/90 sm:text-[17.5px]">
+              {post.excerpt}
+            </p>
+          </FormationReveal>
         </div>
       </section>
 
-      {/* Featured Image + Body */}
-      <article className="bg-white py-12 sm:py-16">
+      {/* Two-Column Publication Body + Sticky Dubai Advisory Sidebar */}
+      <article className="bg-white py-14 sm:py-20">
         <div className="rma-container">
-          <div className="max-w-4xl">
-          {post.featuredImage && (
-            <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-lg border border-soft-grey bg-surface">
-              <Image
-                src={post.featuredImage}
-                alt={post.featuredImageAlt}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 896px"
-                className="object-cover"
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+            {/* Left 8 Cols: Featured Visual + Editorial Prose */}
+            <div className="lg:col-span-8">
+              {post.featuredImage && (
+                <FormationReveal>
+                  <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-[24px] border border-border-soft bg-surface-warm shadow-[0_14px_38px_rgba(25,5,31,0.08)]">
+                    <Image
+                      src={post.featuredImage}
+                      alt={post.featuredImageAlt}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 66vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </FormationReveal>
+              )}
+
+              <div
+                className="prose-insights"
+                dangerouslySetInnerHTML={{ __html: post.contentHtml }}
               />
+
+              <div className="mt-12 border-t border-border-soft pt-8">
+                <Link
+                  href="/insights"
+                  className="group inline-flex items-center gap-2 rounded-full border border-border-soft bg-surface-warm px-5 py-2.5 text-[13.5px] font-semibold text-plum transition-colors hover:border-gold hover:text-gold-dark"
+                >
+                  <ArrowLeft
+                    className="h-4 w-4 text-gold-dark transition-transform group-hover:-translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>Back to All Insights</span>
+                </Link>
+              </div>
             </div>
-          )}
 
-          <div
-            className="prose-insights"
-            dangerouslySetInnerHTML={{ __html: post.contentHtml }}
-          />
+            {/* Right 4 Cols: Sticky Editorial Advisory Desk + Related Reading */}
+            <aside className="flex flex-col gap-6 lg:sticky lg:top-28 lg:col-span-4">
+              <div className="rounded-[24px] bg-plum p-6 text-white shadow-lg sm:p-7">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-soft">
+                  RichMan Advisory Desk
+                </span>
+                <h2 className="mt-2 text-[20px] font-semibold leading-snug text-white">
+                  Need Advice on This Topic?
+                </h2>
+                <p className="mt-2 text-[13.5px] leading-[1.65] text-lavender/90">
+                  Speak with our Dubai corporate setup, accounting, and FTA tax
+                  specialists for tailored next steps.
+                </p>
+                <div className="mt-5 flex flex-col gap-2.5">
+                  <a
+                    href="#article-consultation"
+                    className="bg-gradient-gold inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[13.5px] font-semibold text-plum-deep transition-all hover:brightness-105"
+                  >
+                    <span>Ask an Advisor</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={COMPANY.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-5 py-2.5 text-[13.5px] font-medium text-white transition-colors hover:border-gold-soft hover:text-gold-soft"
+                  >
+                    <MessageSquare
+                      className="h-4 w-4 text-gold-soft"
+                      aria-hidden="true"
+                    />
+                    <span>WhatsApp Desk</span>
+                  </a>
+                </div>
+              </div>
 
-          <div className="mt-12 border-t border-soft-grey pt-8">
-            <Link
-              href="/insights"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-cobalt hover:text-navy"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>Back to All Insights</span>
-            </Link>
-          </div>
+              {related.length > 0 && (
+                <div className="rounded-[24px] border border-border-soft bg-surface-warm p-6">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-dark">
+                    More in {post.categoryName}
+                  </span>
+                  <div className="mt-4 divide-y divide-border-soft">
+                    {related.map((rel) => (
+                      <Link
+                        key={rel.id}
+                        href={`/insights/${rel.slug}`}
+                        className="group block py-3.5 first:pt-0 last:pb-0"
+                      >
+                        <p className="text-[11.5px] text-body">
+                          {formatDate(rel.date)}
+                        </p>
+                        <h3 className="mt-1 text-[14.5px] font-semibold leading-snug text-plum transition-colors group-hover:text-gold-dark">
+                          {rel.title}
+                        </h3>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </aside>
           </div>
         </div>
       </article>
 
-      {/* Related Articles + Consultation */}
-      <section className="border-t border-soft-grey bg-surface py-16">
+      {/* Bottom Compact Consultation */}
+      <section
+        id="article-consultation"
+        className="border-t border-border-soft bg-surface-warm py-16 sm:py-20"
+      >
         <div className="rma-container">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cobalt">
-                RELATED READING
-              </p>
-              <h2 className="mt-2 font-heading text-2xl font-bold text-navy">
-                More in {post.categoryName}
-              </h2>
-              <div className="mt-6 space-y-4">
-                {related.map((rel) => (
-                  <Link
-                    key={rel.id}
-                    href={`/insights/${rel.slug}`}
-                    className="group block rounded-lg border border-soft-grey bg-white p-5 transition-colors hover:border-cobalt"
-                  >
-                    <p className="text-xs text-body">{formatDate(rel.date)}</p>
-                    <h3 className="mt-1 font-heading text-base font-bold text-navy group-hover:text-cobalt">
-                      {rel.title}
-                    </h3>
-                    <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-cobalt">
-                      <span>Read Article</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <ConsultationForm
-                compact
-                heading="Need Specific Guidance on This Topic?"
-                subtitle="Speak directly with a RichMan Associate corporate or tax consultant in Dubai."
-              />
-            </div>
-          </div>
+          <FormationReveal className="mx-auto max-w-3xl">
+            <ConsultationForm
+              compact
+              heading="Need Specific Guidance on This Topic?"
+              subtitle="Speak directly with a RichMan Associate corporate or tax consultant in Dubai."
+            />
+          </FormationReveal>
         </div>
       </section>
-
-      <FinalCtaSection />
-    </>
+    </div>
   );
 }

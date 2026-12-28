@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { COMPANY } from "@/data/company";
 import { ALL_SERVICES } from "@/data/services";
 import { ALL_INSIGHTS, INSIGHT_CATEGORIES } from "@/data/insights";
+import { FOUNDERS } from "@/data/founders";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = COMPANY.domain;
@@ -26,6 +27,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "" ? 1.0 : 0.85,
   }));
 
+  const founderRoutes = FOUNDERS.map((f) => ({
+    url: `${base}${f.path}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
+  }));
+
   const serviceRoutes = ALL_SERVICES.map((s) => ({
     url: `${base}${s.path}`,
     lastModified: now,
@@ -47,5 +55,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...categoryRoutes, ...articleRoutes];
+  return [
+    ...staticRoutes,
+    ...founderRoutes,
+    ...serviceRoutes,
+    ...categoryRoutes,
+    ...articleRoutes,
+  ];
 }

@@ -125,15 +125,15 @@ export function ConsultationForm({
   )}`;
 
   return (
-    <div className="rounded-xl border border-soft-grey bg-white p-6 shadow-sm sm:p-8">
+    <div className="rounded-[24px] border border-border-soft bg-white p-6 shadow-[0_12px_38px_rgba(25,5,31,0.06)] sm:p-8 lg:p-9">
       <div className="mb-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cobalt">
-          COMPLIMENTARY ADVISORY
+        <p className="text-[11.5px] font-semibold uppercase tracking-[0.2em] text-gold-dark">
+          Complimentary Advisory
         </p>
-        <h2 className="mt-2 font-heading text-2xl font-bold text-navy sm:text-[1.625rem]">
+        <h2 className="mt-2 text-[24px] font-semibold leading-tight tracking-[-0.02em] text-plum sm:text-[28px]">
           {heading}
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-body">{subtitle}</p>
+        <p className="mt-2 text-[14.5px] leading-[1.65] text-body">{subtitle}</p>
       </div>
 
       {/* Live region for submission feedback */}
@@ -369,11 +369,11 @@ export function ConsultationForm({
           />
         </div>
 
-        <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
           <button
             type="submit"
             disabled={isSubmitting}
-            className="bg-gradient-gold inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md px-7 py-3 text-sm font-semibold text-ink transition-all hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-70"
+            className="bg-gradient-gold group inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-2.5 rounded-full px-7 py-3 text-[14.5px] font-semibold text-plum-deep shadow-[0_10px_26px_rgba(25,5,31,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-70"
           >
             {isSubmitting ? (
               <>
@@ -383,7 +383,7 @@ export function ConsultationForm({
             ) : (
               <>
                 <span>Request Free Consultation</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
               </>
             )}
           </button>
@@ -392,9 +392,9 @@ export function ConsultationForm({
             href={whatsappPrefill}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md border border-soft-grey px-5 py-3 text-sm font-semibold text-navy transition-colors hover:border-cobalt hover:text-cobalt"
+            className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-border-soft bg-surface-warm px-6 py-3 text-[14px] font-semibold text-plum transition-colors hover:border-gold hover:bg-white hover:text-gold-dark"
           >
-            <MessageSquare className="h-4 w-4 text-cobalt" aria-hidden="true" />
+            <MessageSquare className="h-4 w-4 text-gold-dark" aria-hidden="true" />
             <span>Chat on WhatsApp</span>
           </a>
         </div>

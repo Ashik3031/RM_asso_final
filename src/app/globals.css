@@ -33,9 +33,9 @@
     radial-gradient(55% 60% at 76% 32%, rgba(92, 34, 122, 0.56) 0%, rgba(38, 10, 50, 0) 72%),
     linear-gradient(180deg, #13031B 0%, #1C0628 28%, #2B0B3C 58%, #3B1450 82%, #4E1F68 100%);
   --gradient-plum-section:
-    radial-gradient(55% 48% at 86% 12%, rgba(92, 34, 122, 0.36) 0%, rgba(38, 10, 50, 0) 72%),
-    radial-gradient(50% 44% at 12% 92%, rgba(195, 160, 82, 0.1) 0%, rgba(25, 5, 31, 0) 70%),
-    linear-gradient(155deg, #13031B 0%, #1B0526 42%, #280B36 78%, #16031F 100%);
+    radial-gradient(58% 52% at 86% 12%, rgba(120, 48, 158, 0.44) 0%, rgba(46, 14, 62, 0) 72%),
+    radial-gradient(52% 46% at 12% 92%, rgba(195, 160, 82, 0.14) 0%, rgba(34, 9, 46, 0) 70%),
+    linear-gradient(155deg, #1E072B 0%, #2B0D3C 44%, #37134C 78%, #220830 100%);
 
   /* Semantic Tokens */
   --background: var(--color-white);
@@ -100,21 +100,21 @@
   background-image: var(--gradient-plum-section);
 }
 
-/* Luxury Fluted Dark Glass Surface & Pastel Card Shades */
+/* Luxury Fluted Royal Plum Surface & Pastel Card Shades (Synced with Home Page Plum Palette) */
 .bg-fluted-luxury {
-  background-color: #0D0A10;
+  background-color: #21082F;
   background-image:
     repeating-linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.03) 0px,
-      rgba(255, 255, 255, 0.07) 18px,
-      rgba(10, 6, 14, 0.35) 36px,
-      rgba(10, 6, 14, 0.65) 42px
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.055) 18px,
+      rgba(26, 7, 37, 0.28) 36px,
+      rgba(20, 5, 29, 0.5) 42px
     ),
-    radial-gradient(48% 58% at 72% 16%, rgba(88, 130, 178, 0.32) 0%, rgba(13, 10, 16, 0) 70%),
-    radial-gradient(42% 48% at 88% 36%, rgba(195, 138, 82, 0.28) 0%, rgba(13, 10, 16, 0) 68%),
-    radial-gradient(50% 60% at 22% 85%, rgba(62, 26, 78, 0.28) 0%, rgba(13, 10, 16, 0) 72%),
-    linear-gradient(180deg, #0D0A10 0%, #140D19 50%, #0B080E 100%);
+    radial-gradient(50% 60% at 74% 16%, rgba(126, 58, 158, 0.44) 0%, rgba(33, 8, 47, 0) 72%),
+    radial-gradient(42% 48% at 88% 36%, rgba(195, 150, 82, 0.24) 0%, rgba(33, 8, 47, 0) 68%),
+    radial-gradient(52% 60% at 18% 86%, rgba(96, 36, 126, 0.42) 0%, rgba(33, 8, 47, 0) 72%),
+    linear-gradient(180deg, #1D0629 0%, #2C0D3E 50%, #20072E 100%);
 }
 
 .card-shade-gold {

@@ -1,5 +1,14 @@
-import { getServiceRouteMetadata, ServiceRouteView } from "@/components/services/ServiceRouteView";
-export const metadata = getServiceRouteMetadata("/company-formation/mainland");
+import { notFound } from "next/navigation";
+import { getServiceByPath } from "@/data/services";
+import { getServiceRouteMetadata } from "@/components/services/ServiceRouteView";
+import { FormationJurisdictionView } from "@/components/formation/FormationJurisdictionView";
+
+const PATH = "/company-formation/mainland";
+
+export const metadata = getServiceRouteMetadata(PATH);
+
 export default function MainlandPage() {
-  return <ServiceRouteView path="/company-formation/mainland" />;
+  const service = getServiceByPath(PATH);
+  if (!service) notFound();
+  return <FormationJurisdictionView service={service} />;
 }
