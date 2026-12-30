@@ -247,6 +247,12 @@ export const PRIMARY_NAV: NavItem[] = [
           groupTitle: "Editorial Categories",
           items: [
             {
+              title: "Client Success Stories",
+              href: "/insights/client-success-stories",
+              description: "Verified UAE setup, banking, tax & Golden Visa case studies.",
+              badge: "Stories",
+            },
+            {
               title: "All Insights & Blog",
               href: "/insights",
               description: "50+ articles covering UAE law, tax, licensing, and strategy.",
@@ -296,6 +302,7 @@ export const FOOTER_COLUMNS = [
       { label: "Home", href: "/" },
       { label: "About Us", href: "/about" },
       { label: "RAK Innovation City Partner", href: "/partners/rak-innovation-city" },
+      { label: "Client Success Stories", href: "/insights/client-success-stories" },
       { label: "Insights & Blog", href: "/insights" },
       { label: "Contact Us", href: "/contact" },
     ],

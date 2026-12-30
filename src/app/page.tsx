@@ -11,6 +11,7 @@ import { SetupCostCalculatorSection } from "@/components/home/SetupCostCalculato
 import { CoreServicesSection } from "@/components/home/CoreServicesSection";
 import { PartnersSection } from "@/components/home/PartnersSection";
 import { AccountingPackagesSection } from "@/components/home/AccountingPackagesSection";
+import { ClientSuccessStoriesSection } from "@/components/home/ClientSuccessStoriesSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { InsightsPreviewSection } from "@/components/home/InsightsPreviewSection";
 import { FaqSection } from "@/components/home/FaqSection";
@@ -62,7 +63,9 @@ export default function HomePage() {
 
       {/* 09. Setup Packages & Limited Time Offer */}
       <AccountingPackagesSection />
-      {/* 09. Verified Google Reviews */}
+      {/* 10. Client Success Stories (Apple-Style Interactive Showcase) */}
+      <ClientSuccessStoriesSection />
+      {/* 11. Verified Google Reviews */}
       <TestimonialsSection />
       {/* 08. Partner Companies & UAE Ecosystem */}
       <PartnersSection />

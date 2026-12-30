@@ -3,6 +3,7 @@ import { COMPANY } from "@/data/company";
 import { ALL_SERVICES } from "@/data/services";
 import { ALL_INSIGHTS, INSIGHT_CATEGORIES } from "@/data/insights";
 import { FOUNDERS } from "@/data/founders";
+import { CLIENT_STORIES } from "@/data/client-stories";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = COMPANY.domain;
@@ -20,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/cost-calculator",
     "/tax-calculator",
     "/insights",
+    "/insights/client-success-stories",
     "/privacy-policy",
     "/terms-of-use",
   ].map((path) => ({
@@ -57,11 +59,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
+  const storyRoutes = CLIENT_STORIES.map((story) => ({
+    url: `${base}/insights/client-success-stories/${story.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
   return [
     ...staticRoutes,
     ...founderRoutes,
     ...serviceRoutes,
     ...categoryRoutes,
+    ...storyRoutes,
     ...articleRoutes,
   ];
 }

@@ -112,6 +112,8 @@ export const PAGE_IMAGES = {
     "/images/heroes/hero-museum-future.jpg",
   insightsCategoryHero:
     "/images/heroes/hero-dubai-terrace-consultation.jpg",
+  clientStoriesHero:
+    "/images/heroes/hero-dubai-terrace-consultation.jpg",
   insightsFallback:
     "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80",
   contactHero:
