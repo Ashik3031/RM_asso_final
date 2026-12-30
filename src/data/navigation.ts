@@ -209,6 +209,12 @@ export const PRIMARY_NAV: NavItem[] = [
           groupTitle: "Advisory Tools",
           items: [
             {
+              title: "Setup Cost Calculator",
+              href: "/cost-calculator",
+              description: "Estimate Mainland, Free Zone, or Offshore setup fees in 30 seconds.",
+              badge: "Interactive",
+            },
+            {
               title: "UAE Tax Savings Calculator",
               href: "/tax-calculator",
               description: "Compare home-country tax vs UAE residency & check residency rules.",
@@ -321,6 +327,7 @@ export const FOOTER_COLUMNS = [
       { label: "Bank Account Opening", href: "/business-solutions/bank-account-opening" },
       { label: "Trademark Registration", href: "/business-solutions/trademark-registration" },
       { label: "Golden Visa UAE", href: "/business-solutions/golden-visa" },
+      { label: "Setup Cost Calculator", href: "/cost-calculator" },
       { label: "UAE Tax Calculator", href: "/tax-calculator" },
     ],
   },

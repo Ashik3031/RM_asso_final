@@ -245,7 +245,7 @@ export function Navbar() {
           {/* Group 3 — Right-side Outlined Pill CTA + Mobile/Tablet Menu Trigger */}
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <Link
-              href="/contact?intent=consultation"
+              href="/consultation"
               className="group hidden min-h-[38px] items-center justify-center gap-1.5 rounded-full border border-[#C9B390]/75 bg-transparent px-3.5 py-1.5 text-[12px] font-normal tracking-[-0.01em] text-white/95 whitespace-nowrap transition-all duration-200 hover:border-gold-soft hover:bg-white/[0.07] hover:text-white sm:inline-flex min-[1180px]:min-h-[40px] min-[1180px]:px-4 min-[1180px]:text-[13px] xl:min-h-[42px] xl:gap-2 xl:px-4.5 xl:text-[14px] min-[1440px]:min-h-[46px] min-[1440px]:px-6 min-[1440px]:text-[15px]"
             >
               <span>Book a Consultation</span>
@@ -533,7 +533,7 @@ export function Navbar() {
               {/* Drawer Footer CTAs */}
               <div className="mt-6 space-y-3 border-t border-white/10 pt-6">
                 <Link
-                  href="/contact?intent=consultation"
+                  href="/consultation"
                   onClick={() => setMobileOpen(false)}
                   className="bg-gradient-gold flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-[14.5px] font-semibold text-plum-deep shadow-[0_12px_28px_rgba(0,0,0,0.35)] transition-transform active:scale-[0.98]"
                 >

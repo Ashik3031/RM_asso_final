@@ -7,17 +7,17 @@ export const PAGE_IMAGES = {
   companyFormationHubHero:
     "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1920&q=85",
   mainlandHero:
-    "https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1920&q=85",
+    "/images/Mainland_hero_img.png",
   mainlandCard:
     "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80",
   mainlandOverviewCard:
     "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=80",
   freezoneHero:
-    "https://images.unsplash.com/photo-1582672060674-bc2bd808a8b5?auto=format&fit=crop&w=1920&q=85",
+    "/images/heroes/hero-dubai-freezone.jpg",
   freezoneCard:
     "https://images.unsplash.com/photo-1546412414-e1885259563a?auto=format&fit=crop&w=1400&q=80",
   offshoreHero:
-    "https://images.unsplash.com/photo-1567899378494-47b22a2ae97a?auto=format&fit=crop&w=1920&q=85",
+    "/images/offshore_hero_img.png",
   offshoreCard:
     "https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&w=1400&q=80",
 
@@ -27,7 +27,7 @@ export const PAGE_IMAGES = {
   businessLicensesDeskCard:
     "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1400&q=80",
   licenseProfessionalHero:
-    "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1920&q=85",
+    "/images/meeting_pages_hero.png",
   licenseProfessionalCard:
     "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=80",
   licenseCommercialHero:
@@ -39,11 +39,11 @@ export const PAGE_IMAGES = {
   licenseIndustrialCard:
     "https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1400&q=80",
   licenseEcommerceHero:
-    "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1920&q=85",
+    "/images/heroes/hero-museum-future.jpg",
   licenseEcommerceCard:
     "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1400&q=80",
   licenseGeneralTradingHero:
-    "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1920&q=85",
+    "/images/heroes/hero-dubai-freezone.jpg",
   licenseGeneralTradingCard:
     "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1400&q=80",
   licenseConsultancyHero:
@@ -51,7 +51,7 @@ export const PAGE_IMAGES = {
   licenseConsultancyCard:
     "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1400&q=80",
   licenseCryptoHero:
-    "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1920&q=85",
+    "/images/heroes/hero-museum-future.jpg",
   licenseCryptoCard:
     "https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=1400&q=80",
 
@@ -61,17 +61,17 @@ export const PAGE_IMAGES = {
   accountingHero:
     "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1920&q=85",
   bookkeepingHero:
-    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1920&q=85",
+    "/images/heroes/hero-advisory-financial.jpg",
   auditingHero:
-    "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1920&q=85",
+    "/images/heroes/hero-advisory-financial.jpg",
   corporateTaxHero:
-    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1920&q=85",
+    "/images/heroes/hero-tax-analytics.jpg",
   vatRegistrationHero:
     "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1920&q=85",
   amlComplianceHero:
-    "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1920&q=85",
+    "/images/heroes/hero-advisory-financial.jpg",
   rakInnovationCityHero:
-    "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1920&q=85",
+    "/images/heroes/hero-museum-future.jpg",
 
   // Business Solutions (Hub + Corporate Banking, Trademark, Golden Visa)
   businessSolutionsHubHero:
@@ -81,17 +81,17 @@ export const PAGE_IMAGES = {
   bankingCard:
     "https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&fit=crop&w=1400&q=80",
   trademarkHero:
-    "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1920&q=85",
+    "/images/heroes/hero-brand-trademark.jpg",
   trademarkCard:
     "https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1400&q=80",
   goldenVisaHero:
-    "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1920&q=85",
+    "/images/heroes/hero-dubai-terrace-consultation.jpg",
   goldenVisaCard:
     "https://images.unsplash.com/photo-1582672060674-bc2bd808a8b5?auto=format&fit=crop&w=1400&q=80",
 
   // About Us & Founders
   aboutHero:
-    "https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1920&q=85",
+    "/images/const_page_hero.png",
   aboutBoardroom:
     "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=80",
   aboutApproachCounsel:
@@ -107,19 +107,23 @@ export const PAGE_IMAGES = {
   founderCoFounderPortrait:
     "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1000&q=85",
 
-  // Insights, Contact, Tax Calculator, Legal
+  // Insights, Contact, Consultation, Tax Calculator, Cost Calculator, Legal
   insightsHero:
-    "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1920&q=85",
+    "/images/heroes/hero-museum-future.jpg",
   insightsCategoryHero:
-    "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1920&q=85",
+    "/images/heroes/hero-dubai-terrace-consultation.jpg",
   insightsFallback:
     "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80",
   contactHero:
-    "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1920&q=85",
+    "/images/contact_page_hero.png",
   contactOfficeCard:
     "https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=1400&q=80",
+  consultationHero:
+    "/images/heroes/hero-dubai-terrace-consultation.jpg",
   taxCalculatorHero:
     "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1920&q=85",
+  costCalculatorHero:
+    "/images/heroes/hero-tax-analytics.jpg",
   legalHero:
     "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1920&q=85",
 } as const;
