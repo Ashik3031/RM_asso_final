@@ -92,17 +92,17 @@ export function FounderProfileView({ founder }: FounderProfileViewProps) {
     <div className="rma-home-theme bg-white selection:bg-gold selection:text-plum-deep">
       {/* Hero: Full-Viewport Royal Plum Radial Stage + Monumental Condensed Name Behind Cutout Portrait */}
       <section
-        className="relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden text-white lg:h-[100svh] lg:min-h-[760px] lg:max-h-[1020px]"
+        className="relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden text-white lg:h-[100svh] lg:min-h-[600px] lg:max-h-[1020px] xl:min-h-[660px] 2xl:min-h-[760px]"
         style={{
           background:
             "radial-gradient(54% 58% at 50% 42%, #4C156E 0%, #2F0B47 48%, #160422 100%)",
         }}
       >
-        <div className="rma-container relative z-10 flex flex-1 flex-col pt-[96px] pb-12 sm:pt-[110px] lg:pt-[112px] lg:pb-14">
+        <div className="rma-container relative z-10 flex flex-1 flex-col pt-[84px] pb-8 sm:pt-[96px] lg:pt-[84px] lg:pb-7 xl:pt-[100px] xl:pb-10 2xl:pt-[112px] 2xl:pb-14">
           {/* Top-Left Minimal Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            className="relative z-30 flex flex-wrap items-center gap-x-2 text-[12.5px] text-white/55 sm:text-[13px]"
+            className="relative z-30 flex flex-wrap items-center gap-x-2 text-[12px] text-white/55 xl:text-[13px]"
           >
             <Link href="/" className="transition-colors hover:text-white">
               Home
@@ -125,11 +125,11 @@ export function FounderProfileView({ founder }: FounderProfileViewProps) {
           </nav>
 
           {/* Monumental Full-Width Condensed Slanted Name Layer (Behind Founder Cutout) */}
-          <div className="relative z-10 mt-6 w-full select-none [container-type:inline-size] sm:mt-8 lg:mt-8">
+          <div className="relative z-10 mt-5 w-full select-none [container-type:inline-size] sm:mt-7 lg:mt-4 xl:mt-6 2xl:mt-8">
             <h1
               className={`w-full whitespace-nowrap text-center font-black uppercase italic leading-[0.88] text-[#F6F2EC] -skew-x-[7deg] ${isLongName
-                  ? "text-[8.1cqw] tracking-[-0.048em] scale-y-[1.6] sm:text-[8.3cqw] lg:text-[8.4cqw]"
-                  : "text-[12.2cqw] tracking-[-0.042em] scale-y-[1.45] sm:text-[12.4cqw] lg:text-[12.6cqw]"
+                  ? "text-[8.1cqw] tracking-[-0.048em] scale-y-[1.45] sm:text-[8.3cqw] lg:text-[8.2cqw] xl:scale-y-[1.58] xl:text-[8.4cqw]"
+                  : "text-[12.2cqw] tracking-[-0.042em] scale-y-[1.35] sm:text-[12.4cqw] lg:text-[12.2cqw] xl:scale-y-[1.45] xl:text-[12.6cqw]"
                 }`}
               style={{
                 textShadow: "0 12px 40px rgba(14, 3, 24, 0.35)",
@@ -155,37 +155,37 @@ export function FounderProfileView({ founder }: FounderProfileViewProps) {
           )}
 
           {/* Lower Editorial Grid: Left Content + Center Open Space for Portrait + Optional Right Stats Rail */}
-          <div className="relative z-30 mt-8 grid flex-1 grid-cols-1 items-end gap-10 lg:mt-auto lg:grid-cols-12 lg:items-end lg:gap-6 lg:pt-12">
+          <div className="relative z-30 mt-8 grid flex-1 grid-cols-1 items-end gap-8 lg:mt-auto lg:grid-cols-12 lg:items-end lg:gap-4 lg:pt-4 xl:gap-6 xl:pt-8 2xl:pt-12">
             {/* Left Column: Gold Eyebrow + Hairline, Optional Headline, Pill CTAs, Scroll Cue */}
-            <div className="flex flex-col items-start gap-5 lg:col-span-4 lg:pb-2">
-              <div className="flex items-center gap-3.5">
-                <p className="text-[13.5px] font-semibold tracking-[0.01em] text-[#E6C77E] sm:text-[14.5px]">
+            <div className="flex flex-col items-start gap-3.5 lg:col-span-4 lg:pb-1 xl:gap-5 xl:pb-2">
+              <div className="flex items-center gap-3">
+                <p className="text-[12.5px] font-semibold tracking-[0.01em] text-[#E6C77E] sm:text-[13.5px] lg:text-[12.5px] xl:text-[14px] 2xl:text-[14.5px]">
                   {founder.eyebrow}
                 </p>
                 <span
                   aria-hidden="true"
-                  className="hidden h-px w-10 bg-[#E6C77E]/65 sm:block"
+                  className="hidden h-px w-8 bg-[#E6C77E]/65 xl:block 2xl:w-10"
                 />
               </div>
 
               {founder.headline && (
-                <p className="max-w-sm text-pretty text-[18px] font-normal leading-[1.52] tracking-[-0.01em] text-white/95 sm:text-[20px] lg:text-[21px]">
+                <p className="max-w-sm text-pretty text-[17px] font-normal leading-[1.45] tracking-[-0.01em] text-white/95 sm:text-[19px] lg:text-[16.5px] lg:leading-[1.42] xl:text-[19px] xl:leading-[1.5] 2xl:text-[21px]">
                   {founder.headline}
                 </p>
               )}
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-2.5 pt-0.5 xl:gap-3 xl:pt-1">
                 <a
                   href="#founder-consultation"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-6 text-[13.5px] font-semibold text-plum-deep shadow-[0_12px_28px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-gold sm:text-[14px]"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-4 text-[12.5px] font-semibold text-plum-deep shadow-[0_12px_28px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-gold xl:min-h-[46px] xl:gap-2 xl:px-6 xl:text-[14px]"
                 >
                   <span>Consult with {firstName}</span>
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                  <ArrowUpRight className="size-3.5 xl:size-4" aria-hidden="true" />
                 </a>
                 {secondaryHeroCta && (
                   <a
                     href={secondaryHeroCta.href}
-                    className="inline-flex min-h-[46px] items-center rounded-full border border-white/25 bg-[#240836]/45 px-6 text-[13.5px] font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:border-gold-soft hover:text-gold-soft sm:text-[14px]"
+                    className="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full border border-white/25 bg-[#240836]/45 px-4 text-[12.5px] font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:border-gold-soft hover:text-gold-soft xl:min-h-[46px] xl:px-6 xl:text-[14px]"
                   >
                     {secondaryHeroCta.label}
                   </a>
@@ -194,11 +194,11 @@ export function FounderProfileView({ founder }: FounderProfileViewProps) {
 
               <a
                 href={exploreAnchor}
-                className="group mt-6 hidden items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] text-white/65 transition-colors hover:text-gold-soft lg:inline-flex"
+                className="group mt-2 hidden items-center gap-2.5 text-[10.5px] font-medium uppercase tracking-[0.2em] text-white/65 transition-colors hover:text-gold-soft lg:inline-flex xl:mt-4 xl:gap-3 xl:text-[11px] 2xl:mt-6"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 transition-colors group-hover:border-gold-soft group-hover:text-gold-soft">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 transition-colors group-hover:border-gold-soft group-hover:text-gold-soft xl:h-9 xl:w-9">
                   <ArrowDown
-                    className="size-4 transition-transform duration-200 group-hover:translate-y-0.5"
+                    className="size-3.5 transition-transform duration-200 group-hover:translate-y-0.5 xl:size-4"
                     aria-hidden="true"
                   />
                 </span>
@@ -211,13 +211,13 @@ export function FounderProfileView({ founder }: FounderProfileViewProps) {
 
             {/* Right Column: Optional Clean Vertical-Bordered Stats Rail */}
             {stats && (
-              <dl className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-white/15 pt-6 lg:col-span-3 lg:flex lg:flex-col lg:gap-6 lg:border-t-0 lg:border-l lg:border-white/15 lg:py-2 lg:pl-7">
+              <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/15 pt-5 lg:col-span-3 lg:flex lg:flex-col lg:gap-3.5 lg:border-t-0 lg:border-l lg:border-white/15 lg:py-1 lg:pl-5 xl:gap-5 xl:py-2 xl:pl-7 2xl:gap-6">
                 {stats.map((stat) => (
                   <div key={stat.label} className="flex flex-col">
-                    <dd className="text-[19px] font-semibold leading-tight tracking-[-0.015em] text-white sm:text-[21px]">
+                    <dd className="text-[16px] font-semibold leading-[1.2] tracking-[-0.015em] text-white sm:text-[18px] lg:text-[15.5px] xl:text-[18.5px] 2xl:text-[21px]">
                       {stat.value}
                     </dd>
-                    <dt className="mt-1 text-[12.5px] leading-snug text-white/55 sm:text-[13px]">
+                    <dt className="mt-0.5 text-[11.5px] leading-snug text-white/55 xl:mt-1 xl:text-[12.5px] 2xl:text-[13px]">
                       {stat.label}
                     </dt>
                   </div>
@@ -237,7 +237,7 @@ export function FounderProfileView({ founder }: FounderProfileViewProps) {
               height={1400}
               priority
               unoptimized
-              className="h-[78svh] max-h-[760px] w-auto max-w-[46vw] object-contain object-bottom drop-shadow-[0_24px_54px_rgba(10,2,18,0.65)]"
+              className="h-[72svh] max-h-[490px] w-auto max-w-[42vw] object-contain object-bottom drop-shadow-[0_24px_54px_rgba(10,2,18,0.65)] xl:h-[76svh] xl:max-h-[640px] xl:max-w-[45vw] 2xl:h-[78svh] 2xl:max-h-[760px] 2xl:max-w-[46vw]"
             />
           </div>
         )}
