@@ -157,31 +157,66 @@ export default async function ClientSuccessStoryDetailPage({
               ))}
             </dl>
 
-            {/* Primary Story Media */}
-            <div className="relative mt-12 aspect-[4/3] overflow-hidden rounded-[24px] bg-white/5 sm:aspect-[16/10]">
-              {story.video ? (
-                <video
-                  src={story.video}
-                  poster={story.image}
-                  controls
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                  aria-label={story.imageAlt}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
+            {/* Primary Story Media: Vertical Handover Video + Compact Framed Handover Photo */}
+            {story.video ? (
+              <div className="mt-12 grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+                <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-[24px] border border-white/15 bg-[#160422] shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:max-w-[390px] lg:col-span-6 lg:mx-0">
+                  <div className="relative aspect-[9/16] w-full">
+                    <video
+                      src={story.video}
+                      poster={story.image}
+                      controls
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="metadata"
+                      aria-label={story.imageAlt}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-6 lg:col-span-6">
+                  <figure className="overflow-hidden rounded-[20px] border border-white/15 bg-white/[0.04] p-3 backdrop-blur-sm">
+                    <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-[14px] bg-[#160422]">
+                      <Image
+                        src={story.image}
+                        alt={story.imageAlt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 440px"
+                        className="object-cover object-[50%_35%]"
+                      />
+                    </div>
+                    <figcaption className="flex items-center justify-between gap-3 px-2 pt-3 pb-1 text-[12.5px] text-white/75">
+                      <span className="font-semibold text-gold-soft">
+                        Official License Handover
+                      </span>
+                      <span>{story.originRoute}</span>
+                    </figcaption>
+                  </figure>
+
+                  <div className="border-t border-white/15 pt-5">
+                    <p className="text-[11.5px] font-semibold uppercase tracking-[0.18em] text-gold-soft/85">
+                      Milestone Highlight
+                    </p>
+                    <p className="mt-2 text-[15.5px] leading-[1.7] text-white/85">
+                      {story.outcome}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="relative mt-12 aspect-[4/3] overflow-hidden rounded-[24px] bg-white/5 sm:aspect-[16/10]">
                 <Image
                   src={story.image}
                   alt={story.imageAlt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 1024px"
-                  className="object-cover"
+                  className="object-cover object-[50%_35%]"
                 />
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
       </section>

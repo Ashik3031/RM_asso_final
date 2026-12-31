@@ -13,12 +13,30 @@ export interface FounderExpertise {
   code: string;
   title: string;
   description: string;
-  tags: string[];
+  tags?: string[];
+}
+
+export interface FounderLeadershipSection {
+  title: string;
+  intro: string;
+  listHeading?: string;
+  priorities: string[];
+}
+
+export interface FounderVisionSection {
+  title: string;
+  paragraphs: string[];
+  philosophyHighlight?: string;
 }
 
 export interface FounderFaq {
   question: string;
   answer: string;
+}
+
+export interface FounderConnectCta {
+  title: string;
+  subtitle: string;
 }
 
 export interface FounderProfile {
@@ -33,21 +51,28 @@ export interface FounderProfile {
   eyebrow: string;
   location: string;
   portraitImage?: string;
+  heroCutoutImage?: string;
   heroImage: string;
-  headline: string;
+  headline?: string;
   shortBio: string;
-  bioParagraphs: string[];
-  quote: string;
-  stats: { label: string; value: string }[];
-  quickFacts: { label: string; value: string }[];
-  expertise: FounderExpertise[];
-  ventures: FounderVenture[];
-  credentials: string[];
-  focusAreas: string[];
-  linkedinHref: string;
-  email: string;
-  whatsappHref: string;
-  faqs: FounderFaq[];
+  bioParagraphs?: string[];
+  quote?: string;
+  quoteAttribution?: string;
+  stats?: { label: string; value: string }[];
+  quickFacts?: { label: string; value: string }[];
+  expertiseTitle?: string;
+  expertiseSubtitle?: string;
+  expertise?: FounderExpertise[];
+  leadershipSection?: FounderLeadershipSection;
+  visionSection?: FounderVisionSection;
+  ventures?: FounderVenture[];
+  credentials?: string[];
+  focusAreas?: string[];
+  linkedinHref?: string;
+  email?: string;
+  whatsappHref?: string;
+  faqs?: FounderFaq[];
+  connectCta?: FounderConnectCta;
   consultationDefaultService: string;
 }
 
@@ -68,28 +93,29 @@ export const FOUNDERS: FounderProfile[] = [
     lastName: "Nair",
     initials: "MN",
     role: "Founder & Managing Partner",
-    shortTitle: "Accounting, UAE Tax & Business Setup Advisor",
-    eyebrow: "Founder & Strategic Advisor · Dubai, UAE",
-    location: "Dubai, United Arab Emirates",
+    shortTitle: "Business Setup, UAE Corporate Tax, VAT & IFRS Advisory",
+    eyebrow: "Founder & Managing Partner · RichMan Associate",
+    location: "Sheikh Zayed Rd, Dubai, UAE",
     portraitImage: "/images/founders/midhun-nair.jpg",
+    heroCutoutImage: "/images/founders/midhun-nair-cutout.png",
     heroImage: PAGE_IMAGES.founderMidhunHero,
-    headline:
-      "Bridging UAE Company Formation with Audit-Ready Accounting, Corporate Tax & CFO Strategy.",
+    headline: "Business Setup, UAE Corporate Tax, VAT & IFRS Advisory.",
     shortBio:
-      "Founder of RichMan Associate, 360 Accounting Co LLC, and Rising Minds International Institute — guiding international founders and SMEs across UAE company setup, Corporate Tax, VAT, and financial governance.",
+      "Midhun Mohandas Nair is a Dubai-based entrepreneur, corporate structuring advisor, and accounting specialist — Founder of RichMan Associate, 360 Accounting Co LLC, and Rising Minds International Institute.",
     bioParagraphs: [
-      "Midhun Mohandas Nair is a Dubai-based entrepreneur, corporate structuring advisor, and accounting specialist dedicated to helping startups, SMEs, and international investors establish compliant, financially resilient businesses in the United Arab Emirates.",
-      "As the Founder of RichMan Associate and 360 Accounting Co LLC in Dubai, Midhun bridges a gap that most business setup agencies overlook: aligning initial Mainland, Free Zone, or Offshore incorporation directly with long-term UAE Corporate Tax compliance, VAT governance, IFRS bookkeeping, and corporate bank readiness.",
+      "Midhun Mohandas Nair is a notable Dubai-based entrepreneur. He is also a well-known corporate structuring advisor and accounting specialist. With his illustrious role in client advisory, he is fully dedicated to helping start-ups, SMEs, and international investors establish compliant, financially resilient businesses in the United Arab Emirates.",
+      "As the Founder of RichMan Associate and 360 Accounting Co LLC in Dubai, Midhun understands how businesses run in the UAE and how important are the primary stages of business formation. His outstanding experience in supporting foreign investors and working with business owners across the Middle East is reflected through his extensive suite of business solutions. With his firm RichMan Associate, he has tried to enhance the experience of entrepreneurs willing for a business setup in the UAE. With the end-to-end support solution, he had tried to bridge a gap that most business setup agencies overlook: aligning initial Mainland, Free Zone, or Offshore incorporation directly with long-term UAE Corporate Tax compliance, VAT governance, IFRS bookkeeping, and corporate bank readiness.",
       "Beyond client advisory, Midhun founded Rising Minds International Institute to train finance and accounting professionals in practical UAE tax regulations and modern cloud ERP ecosystems. He also serves as an independent domain specialist and technical reviewer for UAE corporate setup and tax compliance frameworks.",
       "Known for his clear, practitioner-first counsel, Midhun works closely with founders to eliminate hidden compliance risks, optimize cross-border structures, and build finance functions that scale seamlessly across the GCC and international markets.",
     ],
     quote:
       "Incorporating a company in Dubai is only day one. True protection comes from structuring your license, accounting, Corporate Tax, and banking together from the very beginning.",
+    quoteAttribution: "Midhun Mohandas Nair, Founder & Managing Partner",
     stats: [
-      { label: "Entities Advised", value: "5,000+" },
-      { label: "Core Focus", value: "Setup, Tax & CFO" },
-      { label: "UAE Authorities", value: "DET & 65+ Zones" },
-      { label: "Base of Operations", value: "Dubai, UAE" },
+      { label: "Primary Role", value: "Founder & Managing Partner" },
+      { label: "Core Practice", value: "Setup, Tax, VAT & IFRS" },
+      { label: "Systems Fluency", value: "Zoho, Xero & EmaraTax" },
+      { label: "Headquarters", value: "Sheikh Zayed Rd, Dubai" },
     ],
     quickFacts: [
       { label: "Primary Role", value: "Founder & Managing Partner" },
@@ -107,6 +133,28 @@ export const FOUNDERS: FounderProfile[] = [
         value: "In-Person (Dubai HQ) & Global Video Consultations",
       },
     ],
+    credentials: [
+      "Founder of RichMan Associate — Dubai Corporate Consultancy & Business Setup",
+      "Founder of 360 Accounting Co LLC — UAE Accounting, Tax & CFO Practice",
+      "Founder of Rising Minds International Institute — Finance & UAE Tax Training",
+      "Independent Technical Reviewer for UAE Business Setup, Corporate Tax & VAT Guides",
+      "Specialist in IFRS Financial Reporting, FTA EmaraTax Filings & Cloud ERP Architecture",
+    ],
+    focusAreas: [
+      "Dubai Mainland (DET)",
+      "DMCC · IFZA · Meydan",
+      "DIFC & ADGM Structuring",
+      "RAK Innovation City",
+      "UAE Corporate Tax (9% / 0% QFZP)",
+      "FTA VAT Compliance",
+      "Zoho Books & Xero",
+      "Corporate Bank Readiness",
+      "Fractional CFO Advisory",
+      "UAE Golden Visa Structuring",
+    ],
+    expertiseTitle: "Areas of advisory expertise",
+    expertiseSubtitle:
+      "Practitioner-led guidance shaped by real regulatory filings, UAE authority coordination, and multi-industry client mandates.",
     expertise: [
       {
         code: "01",
@@ -148,272 +196,126 @@ export const FOUNDERS: FounderProfile[] = [
         title: "Regulatory Review & Finance Training",
         description:
           "Technical compliance review of UAE business setup and tax guidance alongside practitioner training programs upskilling finance professionals across the Emirates.",
-        tags: ["Technical Review", "Rising Minds", "SME Governance"],
       },
-    ],
-    ventures: [
-      {
-        period: "Founder · Dubai, UAE",
-        organization: "RichMan Associate",
-        role: "Founder & Managing Partner",
-        location: "Sheikh Zayed Road, Dubai",
-        summary:
-          "A full-lifecycle Dubai corporate consultancy delivering Mainland, Free Zone, and Offshore company formation, trade licensing, corporate banking readiness, Golden Visa, and ongoing FTA tax compliance.",
-        highlights: [
-          "End-to-end incorporation & licensing across Dubai DET and 65+ UAE Free Zones",
-          "Authorized Partner pathway for Innovation City Free Zone & UAE advisory ecosystems",
-          "Transparent, itemized fee advisory built around one-on-one founder accountability",
-        ],
-      },
-      {
-        period: "Founder · Est. 2023",
-        organization: "360 Accounting Co LLC",
-        role: "Founder & Principal Advisor",
-        location: "Dubai, UAE",
-        summary:
-          "Specialized Dubai accounting and tax practice providing audit-ready bookkeeping, IFRS financial reporting, UAE Corporate Tax planning, VAT compliance, payroll, and fractional CFO advisory for startups and SMEs.",
-        highlights: [
-          "Dedicated SME bookkeeping, EmaraTax registration, and quarterly VAT filings",
-          "Cloud accounting implementations on Zoho Books, QuickBooks, Xero, and Tally",
-        ],
-      },
-      {
-        period: "Founder · Education & Training",
-        organization: "Rising Minds International Institute",
-        role: "Founder & Curriculum Lead",
-        location: "Dubai, UAE",
-        summary:
-          "Professional training institute established to equip finance and accounting practitioners with hands-on mastery of UAE Corporate Tax frameworks, VAT legislation, and live accounting software workflows.",
-        highlights: [
-          "Practical UAE Corporate Tax & VAT practitioner training programs",
-          "Applied ERP & cloud bookkeeping workshops for regional finance teams",
-        ],
-      },
-      {
-        period: "Independent Specialist",
-        organization: "UAE Advisory & Technical Review Network",
-        role: "Independent Accounting, Tax & Setup Reviewer",
-        location: "United Arab Emirates",
-        summary:
-          "Collaborates as an independent subject-matter advisor reviewing UAE company formation, DIFC/ADGM structuring, and Federal Tax Authority compliance guides for regulatory accuracy.",
-        highlights: [
-          "Technical review of Mainland, Free Zone, DIFC, and ADGM compliance frameworks",
-          "Cross-border structuring clarity for global entrepreneurs relocating to Dubai",
-        ],
-      },
-    ],
-    credentials: [
-      "Founder of RichMan Associate — Dubai Corporate Consultancy & Business Setup",
-      "Founder of 360 Accounting Co LLC — UAE Accounting, Tax & CFO Practice",
-      "Founder of Rising Minds International Institute — Finance & UAE Tax Training",
-      "Independent Technical Reviewer for UAE Business Setup, Corporate Tax & VAT Guides",
-      "Specialist in IFRS Financial Reporting, FTA EmaraTax Filings & Cloud ERP Architecture",
-    ],
-    focusAreas: [
-      "Dubai Mainland (DET)",
-      "DMCC · IFZA · Meydan",
-      "DIFC & ADGM Structuring",
-      "RAK Innovation City",
-      "UAE Corporate Tax (9% / 0% QFZP)",
-      "FTA VAT Compliance",
-      "Zoho Books & Xero",
-      "Corporate Bank Readiness",
-      "Fractional CFO Advisory",
-      "UAE Golden Visa Structuring",
     ],
     linkedinHref: "https://www.linkedin.com/company/richman-associate/",
     email: "info@richmanassociate.ae",
-    whatsappHref: "https://wa.me/+971521934887",
-    faqs: [
-      {
-        question:
-          "How can I book a direct strategy consultation with Midhun Mohandas Nair?",
-        answer:
-          "Use the consultation form below or reach our Dubai desk via WhatsApp and mention that you would like a founder-level structuring review. Sessions are conducted in person at our Sheikh Zayed Road office or online across international time zones.",
-      },
-      {
-        question:
-          "What types of businesses does Midhun typically advise?",
-        answer:
-          "Midhun advises international founders, tech startups, trading companies, consultancies, e-commerce brands, and multi-entity SMEs looking to combine clean UAE incorporation with compliant Corporate Tax, VAT, and IFRS accounting from day one.",
-      },
-      {
-        question:
-          "Why combine business setup with accounting and Corporate Tax advice upfront?",
-        answer:
-          "Choosing the wrong Free Zone, activity code, or shareholding layout can disqualify a company from 0% Qualifying Free Zone Person (QFZP) relief or trigger corporate bank rejections. Structuring both together avoids costly restructuring later.",
-      },
-      {
-        question:
-          "Does RichMan Associate continue supporting my company after license issuance?",
-        answer:
-          "Yes. Through RichMan Associate and our allied accounting ecosystem, we handle post-setup UAE corporate banking, residency visas, EmaraTax registration, monthly IFRS bookkeeping, VAT returns, and annual license renewals.",
-      },
-    ],
+    connectCta: {
+      title: "Consult with Midhun Mohandas Nair",
+      subtitle:
+        "In-Person (Dubai HQ) & Global Video Consultations — Business Setup, UAE Corporate Tax, VAT & IFRS Advisory.",
+    },
     consultationDefaultService: "UAE Corporate Tax Advisory",
   },
   {
-    slug: "co-founder",
-    path: "/about/co-founder",
-    name: "Co-Founder & Managing Director",
-    firstName: "Co-Founder &",
-    lastName: "Managing Director",
-    initials: "CF",
-    role: "Co-Founder & Managing Director",
-    shortTitle: "Corporate Structuring, Licensing & Client Operations",
-    eyebrow: "Co-Founder & Executive Director · Dubai, UAE",
-    location: "Dubai, United Arab Emirates",
-    // Replace with dedicated co-founder portrait when ready (e.g. "/images/founders/co-founder.jpg")
-    portraitImage: PAGE_IMAGES.founderCoFounderPortrait,
+    slug: "rogin-tom-roy",
+    path: "/about/rogin-tom-roy",
+    name: "Rogin Tom Roy",
+    firstName: "Rogin Tom",
+    lastName: "Roy",
+    initials: "RR",
+    role: "Co-Founder & Chief Executive Officer",
+    shortTitle: "Business Setup & Corporate Strategy",
+    eyebrow: "Co-Founder & CEO · RichMan Associate",
+    location: "Dubai, UAE",
+    portraitImage: "/images/founders/rogin-tom-roy.jpg",
+    heroCutoutImage: "/images/founders/rogin-tom-roy-cutout.png",
     heroImage: PAGE_IMAGES.founderCoFounderHero,
     headline:
-      "Leading Multi-Jurisdiction UAE Incorporation, Government Liaison & Executive Client Delivery.",
+      "Empowering Entrepreneurs. Shaping Business Opportunities. Building A Better Tomorrow.",
     shortBio:
-      "Co-Founder of RichMan Associate overseeing Dubai Mainland & Free Zone licensing operations, VIP residency pathways, corporate banking partnerships, and client governance across the UAE.",
+      "A strategic business leader with over a decade of hands-on, practical experience in the UAE business setup industry, Rogin’s core expertise is business setup and corporate strategy.",
     bioParagraphs: [
-      "As Co-Founder and Managing Director of RichMan Associate, our second founding partner leads end-to-end corporate formation operations, government authority coordination, and high-touch client delivery across the United Arab Emirates.",
-      "With deep operational command of Dubai Department of Economy and Tourism (DET), UAE Free Zone authorities, GDRFA residency frameworks, and local banking compliance protocols, the Co-Founder ensures every founder transitions smoothly from initial concept to an active, bankable UAE entity.",
-      "Working directly alongside senior business setup consultants and PRO specialists at our Sheikh Zayed Road headquarters, this leadership role anchors RichMan Associate's commitment to transparent pricing, predictable turnaround timelines, and discreet executive service.",
-      "From complex multi-shareholder Mainland LLCs and regional headquarters to 10-year UAE Golden Visas and corporate trademark protection, every mandate is delivered with clear milestones and zero bureaucratic friction.",
+      "A strategic business leader with over a decade of hands-on, practical experience in the UAE business setup industry, Rogin’s core expertise is business setup and corporate strategy. Rogin is a trusted name in the business consultancy industry, dedicated to helping new entrepreneurs, investors, and international businesses establish and grow their presence across the United Arab Emirates.",
+      "Rogin Tom Roy is the Co-Founder and Chief Executive Officer of RichMan Associate, the fastest-growing business consultancy firm in Dubai. Being a part of the industry, he plays an instrumental role in assisting clients with their company formation requirements in the UAE. He has been a great support for his team of consultants, bringing over his extensive experience in the UAE business setup and corporate consultancy industry.",
+      "With a strong understanding of the UAE's evolving business environment, new company formation and compliance rules, procedures, and building a presence in the entrepreneurial landscape, Rogin has developed his professional acumen, centered on helping businesses navigate the complexities of establishing and expanding their operations in the Emirates.",
+      "As a perceptive business leader, he focuses on strategic growth, client relationships, ensuring operational excellence, and building meaningful partnerships within the UAE's evolving business ecosystem.",
+      "At RichMan Associate, Rogin plays an instrumental role in shaping the company's vision, strengthening its market presence, and creating business opportunities for entrepreneurs from across the globe.",
+      "He believes that successful business formation goes beyond obtaining a license. It requires a combination of the right strategy, reliable guidance, and a strong foundation for long-term growth.",
     ],
     quote:
-      "Global founders choose Dubai for speed and ambition. Our responsibility is to match that ambition with precision licensing, dependable timelines, and complete peace of mind.",
+      "Our goal is not simply to help entrepreneurs establish companies in the UAE. It is to create opportunities, build lasting partnerships, and support their journey towards sustainable business success.",
+    quoteAttribution: "Rogin Tom Roy, Co-Founder & CEO, RichMan Associate",
     stats: [
-      { label: "Jurisdictions Covered", value: "65+ Authorities" },
-      { label: "Core Focus", value: "Licensing & Banking" },
-      { label: "Client Rating", value: "4.8 ★ Verified" },
-      { label: "Headquarters", value: "Sheikh Zayed Rd" },
+      { label: "Industry Experience", value: "10+ Years" },
+      { label: "Core Focus", value: "Setup & Strategy" },
+      { label: "Market Expertise", value: "Mainland & Free Zones" },
+      { label: "Base of Operations", value: "Dubai, UAE" },
     ],
     quickFacts: [
-      { label: "Primary Role", value: "Co-Founder & Managing Director" },
-      { label: "Headquarters", value: "Sheikh Zayed Rd, Dubai, UAE" },
-      {
-        label: "Core Practice",
-        value: "Mainland & Free Zone Licensing, Banking & Golden Visa",
-      },
-      {
-        label: "Authority Network",
-        value: "DET, DMCC, IFZA, Meydan, RAK Innovation City, GDRFA",
-      },
-      {
-        label: "Advisory Format",
-        value: "Executive Office Meetings & Global Video Briefings",
-      },
+      { label: "Industry Experience", value: "10+ Years" },
+      { label: "Core Focus", value: "Business Setup & Corporate Strategy" },
+      { label: "Market Expertise", value: "UAE Mainland & Free Zones" },
+      { label: "Base of Operations", value: "Dubai, UAE" },
     ],
+    expertiseTitle: "Leadership & Professional Expertise",
     expertise: [
       {
         code: "01",
-        title: "Dubai Mainland & Commercial Licensing",
+        title: "UAE Business Setup & Company Formation",
         description:
-          "Structuring 100% foreign-owned Dubai DET entities, LLC formations, branch offices, and regulated commercial, professional, and industrial trade licenses.",
-        tags: ["Dubai DET", "100% Ownership", "LLC & Branches"],
+          "Extensive industry knowledge of UAE company formation, including Mainland, Free Zone, and Offshore jurisdictions, helping entrepreneurs identify suitable business structures.",
       },
       {
         code: "02",
-        title: "UAE Free Zone Partnerships & Selection",
+        title: "Strategic Business Development",
         description:
-          "Direct partner-level coordination across 65+ UAE Free Zones including RAK Innovation City, IFZA, DMCC, Meydan, Shams, and SPC to match cost, visas, and activity codes.",
-        tags: ["RAK Innovation City", "IFZA", "DMCC & Meydan"],
+          "Driving business growth through proper planning and a strategic approach, giving guidance on market opportunities, sustaining corporate partnerships, and enhancing long-term business development initiatives.",
       },
       {
         code: "03",
-        title: "UAE Corporate Bank Account Readiness",
+        title: "Corporate Strategy & Expansion",
         description:
-          "Pre-vetting KYC dossiers, UBO disclosures, and business profiles to strengthen corporate account onboarding with Tier-1 UAE traditional and digital banks.",
-        tags: ["KYC Readiness", "Tier-1 UAE Banks", "Multi-Currency"],
+          "Supporting business expansion through informed decision-making, market positioning, and an understanding of the UAE's dynamic commercial landscape.",
       },
       {
         code: "04",
-        title: "UAE Golden Visa & Investor Residency",
+        title: "International Investor Relations",
         description:
-          "Managing 10-year Golden Visa nominations, investor & executive residency processing, family sponsorship, Emirates ID biometrics, and VIP PRO clearances.",
-        tags: ["10-Year Golden Visa", "Investor Visas", "VIP PRO"],
+          "Building strong business relationships with international entrepreneurs, investors, and business owners through guidance and end-to-end business support solutions, helping them explore opportunities in the UAE.",
       },
       {
         code: "05",
-        title: "Brand Protection & Trademark Registration",
+        title: "Strategic Partnerships",
         description:
-          "Safeguarding intellectual property across the UAE Ministry of Economy through trademark searches, class filings, and commercial brand governance.",
-        tags: ["UAE Trademarks", "Brand IP", "Ministry of Economy"],
+          "Developing strong relationships across the UAE business ecosystem to create value-driven opportunities and strengthen corporate networks.",
       },
       {
         code: "06",
-        title: "Executive Client Operations & Governance",
+        title: "Entrepreneurship & Business Growth",
         description:
-          "Overseeing RichMan Associate's multi-disciplinary advisory team, transparent fee schedules, and post-incorporation annual compliance calendars.",
-        tags: ["Transparent Pricing", "Dedicated Desk", "Annual Renewals"],
+          "Championing entrepreneurial development by helping startups, SMEs, and international businesses establish a strong foundation for future growth.",
       },
     ],
-    ventures: [
-      {
-        period: "Co-Founder · Dubai, UAE",
-        organization: "RichMan Associate",
-        role: "Co-Founder & Managing Director",
-        location: "Sheikh Zayed Road, Dubai",
-        summary:
-          "Directs corporate formation operations, Free Zone authority alliances, corporate banking facilitation, and executive client relationships across Dubai and the wider UAE.",
-        highlights: [
-          "Oversees Mainland, Free Zone, and Offshore incorporation delivery standards",
-          "Leads strategic partner relationships across major UAE Free Zones and authorities",
-          "Built RichMan Associate's zero-hidden-fee, single-point-of-contact delivery model",
-        ],
-      },
-      {
-        period: "Strategic Alliances",
-        organization: "RichMan Business Ecosystem",
-        role: "Executive Leadership & Partner Governance",
-        location: "United Arab Emirates",
-        summary:
-          "Coordinates multi-brand corporate support across company formation, interiors, media, advisory, and enterprise expansion under the RichMan ecosystem.",
-        highlights: [
-          "Integrated post-launch support covering workspace, brand presence, and licensing",
-          "Dedicated executive onboarding for international founders relocating to Dubai",
-        ],
-      },
-    ],
-    credentials: [
-      "Co-Founder & Managing Director — RichMan Associate, Dubai, UAE",
-      "Specialist in Dubai DET Mainland & 65+ UAE Free Zone Licensing Frameworks",
-      "Executive Lead for Authorized Partner Coordination (RAK Innovation City & UAE Zones)",
-      "Advisor on UAE Corporate Bank Account Readiness, KYC & UBO Documentation",
-      "Oversees Investor Residency, VIP PRO & 10-Year UAE Golden Visa Delivery",
-    ],
-    focusAreas: [
-      "Dubai Mainland (DET)",
-      "Free Zone Setup",
-      "Offshore Holding Entities",
-      "UAE Corporate Banking",
-      "10-Year Golden Visa",
-      "Investor & Staff Visas",
-      "UAE Trademark Filing",
-      "PRO & Government Liaison",
-      "External Regulatory Approvals",
-      "Executive Relocation",
-    ],
-    linkedinHref: "https://www.linkedin.com/company/richman-associate/",
-    email: "info@richmanassociate.ae",
-    whatsappHref: "https://wa.me/+971521934887",
-    faqs: [
-      {
-        question:
-          "How does RichMan Associate's leadership stay involved in client incorporations?",
-        answer:
-          "Founding leadership reviews complex structures, multi-jurisdiction comparisons, and banking readiness files directly — ensuring founders receive senior strategic counsel rather than scripted broker sales pitches.",
-      },
-      {
-        question:
-          "Can we handle company formation and corporate banking remotely before arriving in Dubai?",
-        answer:
-          "Yes. Most UAE Free Zone and Mainland incorporation milestones are completed remotely, and we coordinate your Dubai arrival schedule efficiently for Emirates ID biometrics and bank verification.",
-      },
-      {
-        question:
-          "Do you support both Mainland and Free Zone licensing comparisons objectively?",
-        answer:
-          "Yes. Because RichMan Associate works directly across Dubai DET and 65+ UAE Free Zones, our recommendation is driven solely by your revenue model, client geography, and long-term cost structure.",
-      },
-    ],
-    consultationDefaultService: "Dubai Mainland Company Formation",
+    leadershipSection: {
+      title: "Leadership at RichMan Associate",
+      intro:
+        "As Co-Founder & CEO, Rogin Tom Roy contributes to strategic direction, business development, and continued expansion of RichMan Associate.",
+      listHeading: "His leadership priorities include:",
+      priorities: [
+        "Strengthening RichMan Associate's position in the UAE business setup industry.",
+        "Building long-term relationships with global entrepreneurs and investors.",
+        "Expanding strategic partnerships and business opportunities.",
+        "Enhancing the overall client experience through professional and transparent services.",
+        "Encouraging innovation, operational excellence, and sustainable organisational growth.",
+      ],
+    },
+    visionSection: {
+      title: "Vision & Leadership Philosophy",
+      paragraphs: [
+        "Rogin believes that entrepreneurship is one of the strongest drivers of economic growth and innovation.",
+        "His vision is to contribute building RichMan Associate into a trusted business establishment and corporate consultancy partner for entrepreneurs worldwide.",
+        "By combining industry experience, strategic thinking, and a client-first approach, he aims to make the UAE an accessible and rewarding destination for businesses looking to grow internationally.",
+      ],
+      philosophyHighlight:
+        "His philosophy is simple: Build trust, create opportunities, and grow together.",
+    },
+    connectCta: {
+      title: "Connect with Our Leadership Team",
+      subtitle:
+        "Planning to establish or expand your business in the UAE? Reach us at RichMan Associate and take your next step towards building a successful business in the Emirates.",
+    },
+    consultationDefaultService: "Mainland Company Formation",
   },
 ];
 

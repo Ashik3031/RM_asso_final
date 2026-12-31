@@ -64,7 +64,7 @@ export default async function FounderProfilePage({ params }: FounderPageProps) {
       addressLocality: "Dubai",
       addressCountry: "AE",
     },
-    sameAs: [founder.linkedinHref],
+    ...(founder.linkedinHref ? { sameAs: [founder.linkedinHref] } : {}),
   };
 
   return (

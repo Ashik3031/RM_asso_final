@@ -62,21 +62,21 @@ export function AboutTeamSection() {
         </FormationReveal>
 
         {/* Leadership */}
-        <ul className={`mt-12 grid gap-5 ${columns}`}>
+        <ul className={`mt-10 grid max-w-[900px] gap-6 ${columns}`}>
           {FOUNDERS.map((founder) => (
             <li key={founder.slug}>
               <Link
                 href={founder.path}
-                className="group flex h-full flex-col overflow-hidden rounded-[28px] bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                className="group flex h-full flex-col overflow-hidden rounded-[24px] bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               >
-                <div className="relative aspect-[5/5.2] overflow-hidden bg-plum-deep">
+                <div className="relative aspect-[4/4.6] overflow-hidden bg-[#F2F1EE]">
                   {founder.portraitImage ? (
                     <Image
                       src={founder.portraitImage}
                       alt={founder.name}
                       fill
-                      sizes="(max-width: 767px) 100vw, 550px"
-                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
+                      sizes="(max-width: 767px) 100vw, 440px"
+                      className="object-cover object-[50%_12%] transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
                     />
                   ) : (
                     <span
@@ -87,17 +87,17 @@ export function AboutTeamSection() {
                     </span>
                   )}
                 </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <p className="text-[14px] font-medium text-plum/60">
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <p className="text-[13.5px] font-medium text-plum/60">
                     {founder.role}
                   </p>
-                  <h3 className="mt-1 text-[28px] font-semibold leading-tight tracking-[-0.025em] text-plum">
+                  <h3 className="mt-1 text-[24px] font-semibold leading-tight tracking-[-0.025em] text-plum sm:text-[26px]">
                     {founder.name}
                   </h3>
-                  <p className="mt-2 text-[16px] leading-snug text-plum/70">
+                  <p className="mt-1.5 text-[15px] leading-snug text-plum/70">
                     {founder.shortTitle}
                   </p>
-                  <span className="mt-auto flex items-center gap-0.5 pt-4 text-[15px] font-medium text-plum group-hover:underline">
+                  <span className="mt-auto flex items-center gap-0.5 pt-4 text-[14.5px] font-medium text-plum group-hover:underline">
                     View profile
                     <ChevronRight aria-hidden="true" className="size-4" />
                   </span>

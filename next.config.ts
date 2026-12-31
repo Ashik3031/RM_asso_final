@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     const legacyPageRedirects = [
       { source: "/about-us", destination: "/about", permanent: true },
+      { source: "/about/co-founder", destination: "/about/rogin-tom-roy", permanent: true },
       { source: "/contact-us", destination: "/contact", permanent: true },
       { source: "/business-setup", destination: "/company-formation", permanent: true },
       { source: "/mainland-company-formation-dubai", destination: "/company-formation/mainland", permanent: true },

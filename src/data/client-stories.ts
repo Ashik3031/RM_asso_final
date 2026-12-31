@@ -68,6 +68,127 @@ export const STORY_CATEGORIES: { id: StoryCategory; label: string }[] = [
 
 export const CLIENT_STORIES: ClientStory[] = [
   {
+    id: "mr-spay-youtuber-uae-license",
+    slug: "mr-spay-youtuber-uae-license-handover",
+    category: "company-formation",
+    categoryLabel: "Company Formation",
+    eyebrow: "Creator Milestone · License Handover",
+    shortHeadline: "YouTuber Mr. Spay launches his licensed UAE venture.",
+    fullTitle:
+      "YouTuber Mr. Spay Receives His Official UAE Trade License with RichMan Associate",
+    originRoute: "YouTube Creator · UAE",
+    jurisdiction: "UAE Free Zone · Media & Creator License",
+    metricValue: "100%",
+    metricLabel: "Creator Ownership",
+    image: "/images/client-stories/mr-spay-license-handover.jpg",
+    imageAlt:
+      "YouTuber Mr. Spay receiving his official UAE trade license alongside RichMan Associate founders Midhun Mohandas Nair and Rogin Tom Roy",
+    video: encodeURI(
+      "/videos/Another successful milestone! 🎉 A happy client, a smooth licence handover, and another business .mp4"
+    ),
+    summary:
+      "Popular YouTuber Mr. Spay partnered with RichMan Associate to structure and secure his official UAE trade license — turning a fast-growing digital creator brand into a 100% creator-owned media business ready for global brand deals and Dubai expansion.",
+    clientSnapshot: {
+      sector: "YouTube, Digital Media & Content Creation",
+      structure: "100% Creator-Owned UAE Free Zone LLC",
+      teamScope: "Creator Trade License · Residency & Banking Path",
+      turnaround: "Smooth Fast-Track License Handover",
+    },
+    challenge:
+      "Turning a major YouTube channel into an international business requires more than just a generic license — it demands accurate digital media activity codes, transparent brand-deal invoicing, and banking clarity across global platforms.",
+    challengeMore:
+      "Many digital creators face delays or mismatched setup packages that overlook content production permissions, sponsorship compliance, or cross-border UAE tax planning.",
+    solution:
+      "RichMan Associate structured the right UAE Free Zone media and content creation activities, coordinated every registration step directly with the authority, and guided Mr. Spay smoothly through official license issuance.",
+    solutionMore:
+      "Backed personally by founders Midhun Mohandas Nair and Rogin Tom Roy, our team handled trade name reservation, incorporation documents, official in-person license handover, and a clear roadmap for UAE residency and corporate banking.",
+    outcome:
+      "Mr. Spay officially received his framed UAE trade license in person with the RichMan Associate leadership team — establishing 100% ownership and a compliant Dubai base for his YouTube and media operations.",
+    outcomeMore:
+      "With his UAE company live, he can sign and invoice international brand partnerships directly, collaborate with studios and agencies across the Emirates, and scale with dedicated ongoing compliance support.",
+    milestones: [
+      {
+        phase: "Stage 01",
+        title: "Creator activity & jurisdiction mapping",
+        detail:
+          "Selected the ideal UAE Free Zone structure and locked in digital media, content creation, and brand partnership activity codes.",
+      },
+      {
+        phase: "Stage 02",
+        title: "Fast-track registration & KYC",
+        detail:
+          "Completed trade name reservation, verification, and digital company incorporation paperwork without unnecessary delays.",
+      },
+      {
+        phase: "Stage 03",
+        title: "Official UAE trade license handover",
+        detail:
+          "Celebrated the official license handover in person with RichMan Associate founders and Free Zone leadership.",
+      },
+      {
+        phase: "Stage 04",
+        title: "Residency, banking & tax readiness",
+        detail:
+          "Put a clear post-setup path in place for UAE residency, corporate banking onboarding, and ongoing FTA compliance.",
+      },
+    ],
+    quote:
+      "Walking out with my official UAE trade license in hand felt effortless. Midhun, Rogin, and the RichMan Associate team handled every authority approval with complete transparency.",
+    clientAttribution: "Mr. Spay · YouTuber & Digital Content Creator",
+    servicesDelivered: [
+      "UAE Creator & Media Trade License",
+      "100% Foreign Ownership Structuring",
+      "Authority Coordination & Handover",
+      "Banking & Residency Advisory",
+    ],
+    deliverableDetails: [
+      {
+        title: "UAE Creator & Media Trade License",
+        detail:
+          "Aligned activity permissions covering YouTube content production, sponsorships, and digital media operations.",
+      },
+      {
+        title: "100% Foreign Ownership Structuring",
+        detail:
+          "Full creator equity control with transparent, itemized government and authority fees.",
+      },
+      {
+        title: "Authority Coordination & Handover",
+        detail:
+          "End-to-end submission, approval tracking, and official in-person license presentation.",
+      },
+      {
+        title: "Banking & Residency Advisory",
+        detail:
+          "Creator-ready compliance roadmap for UAE corporate banking, residency visa, and FTA filings.",
+      },
+    ],
+    founderTakeaways: [
+      {
+        title: "Match license activities to creator revenue streams",
+        detail:
+          "Combining content production, digital marketing, and media permissions keeps AdSense and brand deals compliant.",
+      },
+      {
+        title: "Build for international brand invoicing",
+        detail:
+          "A properly structured UAE corporate entity streamlines contracts with global agencies and sponsors.",
+      },
+      {
+        title: "Work with one end-to-end Dubai desk",
+        detail:
+          "Having incorporation, banking preparation, visas, and tax compliance coordinated together saves weeks of back-and-forth.",
+      },
+    ],
+    keyMetrics: [
+      { value: "100%", label: "Creator Ownership" },
+      { value: "Official", label: "License Handover" },
+      { value: "Dubai HQ", label: "End-to-End Advisory" },
+    ],
+    relatedHref: "/company-formation/freezone",
+    relatedLabel: "Explore Freezone Setup",
+  },
+  {
     id: "eu-saas-freezone",
     slug: "european-saas-dubai-freezone-launch",
     category: "company-formation",
@@ -83,9 +204,6 @@ export const CLIENT_STORIES: ClientStory[] = [
     image: "/images/heroes/hero-museum-future.jpg",
     imageAlt:
       "Museum of the Future in Dubai representing technology and AI startup setup",
-    video: encodeURI(
-      "/videos/Another successful milestone! 🎉 A happy client, a smooth licence handover, and another business .mp4"
-    ),
     summary:
       "A UK-founded B2B AI platform needed a zero-friction UAE holding and operating license with 100% ownership, remote onboarding, and clean Qualifying Free Zone tax positioning.",
     clientSnapshot: {

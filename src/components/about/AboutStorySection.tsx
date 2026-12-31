@@ -6,12 +6,10 @@ import {
   CheckCircle2,
   Compass,
   Eye,
-  MapPin,
   ShieldCheck,
   Sparkles,
   Target,
 } from "lucide-react";
-import { PAGE_IMAGES } from "@/data/page-images";
 
 const STORY_HIGHLIGHTS = [
   {
@@ -202,39 +200,15 @@ export function AboutStorySection() {
             </div>
           </article>
 
-          {/* Right 5 Cols: Executive Boardroom Visual + Dubai HQ Glass Tag */}
-          <div className="relative flex min-h-[360px] flex-col justify-end overflow-hidden rounded-[24px] border border-border-soft bg-plum-deep shadow-[0_12px_36px_rgba(25,5,31,0.1)] lg:col-span-5 lg:min-h-[460px]">
+          {/* Right 5 Cols: Founders Award Portrait */}
+          <div className="relative min-h-[400px] overflow-hidden rounded-[24px] border border-border-soft bg-plum-deep shadow-[0_12px_36px_rgba(25,5,31,0.1)] lg:col-span-5 lg:min-h-[480px]">
             <Image
-              src={PAGE_IMAGES.aboutBoardroom}
-              alt="RichMan Associate corporate advisory meeting in Dubai overlooking Downtown skyline"
+              src="/images/about/founders-award-story.jpg"
+              alt="RichMan Associate founders Midhun Mohandas Nair and Rogin Tom Roy holding the Breakthrough Achiever award"
               fill
               sizes="(max-width: 1024px) 100vw, 42vw"
-              className="object-cover object-center"
+              className="object-cover object-[50%_22%]"
             />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#16061C] via-[#16061C]/72 to-transparent"
-            />
-
-            <div className="relative z-10 m-5 rounded-[18px] border border-white/18 bg-[#16081D]/72 p-5 text-white shadow-[0_16px_38px_rgba(0,0,0,0.38)] backdrop-blur-md sm:m-6">
-              <div className="flex items-center gap-3">
-                <span className="bg-gradient-gold flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-plum-deep">
-                  <MapPin className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div className="flex flex-col">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-soft">
-                    Dubai Headquarters
-                  </span>
-                  <span className="text-[15px] font-semibold leading-snug text-white">
-                    The Tower Plaza Hotel, Sheikh Zayed Rd
-                  </span>
-                </div>
-              </div>
-              <p className="mt-2.5 text-[13px] leading-[20px] text-lavender/90">
-                Office 2004 &amp; 2003A, Trade Center First, Dubai, UAE —
-                minutes from DIFC and Dubai World Trade Centre.
-              </p>
-            </div>
           </div>
         </div>
 
