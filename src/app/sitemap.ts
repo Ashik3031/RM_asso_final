@@ -4,6 +4,7 @@ import { ALL_SERVICES } from "@/data/services";
 import { ALL_INSIGHTS, INSIGHT_CATEGORIES } from "@/data/insights";
 import { FOUNDERS } from "@/data/founders";
 import { CLIENT_STORIES } from "@/data/client-stories";
+import { FREE_ZONES } from "@/data/freezones";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = COMPANY.domain;
@@ -66,10 +67,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  const freeZoneRoutes = FREE_ZONES.map((zone) => ({
+    url: `${base}${zone.path}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
+  }));
+
   return [
     ...staticRoutes,
     ...founderRoutes,
     ...serviceRoutes,
+    ...freeZoneRoutes,
     ...categoryRoutes,
     ...storyRoutes,
     ...articleRoutes,

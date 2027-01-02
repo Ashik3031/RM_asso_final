@@ -20,12 +20,12 @@ interface AdvisoryPillar {
 const PILLARS: AdvisoryPillar[] = [
   {
     number: "01",
-    tag: "Accountability",
-    titleLine1: "Single Dedicated",
-    titleLine2: "Partner",
+    tag: "Full Scope",
+    titleLine1: "Extensive Service",
+    titleLine2: "Line-up",
     description:
-      "Every client works with a dedicated Dubai advisory lead who coordinates formation, banking, and compliance — eliminating fragmented handoffs between brokers.",
-    footnote: "One accountable point of contact",
+      "We cover everything that a business needs to get started. Our services cover business setup needs, business licenses, and business support services.",
+    footnote: "Setup, licenses & ongoing support",
     icon: Handshake,
   },
   {
@@ -34,28 +34,28 @@ const PILLARS: AdvisoryPillar[] = [
     titleLine1: "Privacy &",
     titleLine2: "Confidentiality",
     description:
-      "Institutional-grade protection of shareholder structures, financial statements, and commercial strategy from initial incorporation through ongoing governance.",
-    footnote: "Strict data & corporate discretion",
+      "From registration to license approvals, we provide continuous support in maintaining confidentiality and privacy to help you establish your business in the competitive UAE market.",
+    footnote: "Complete assurance of privacy",
     icon: Lock,
   },
   {
     number: "03",
-    tag: "Senior Counsel",
-    titleLine1: "Specialist UAE",
-    titleLine2: "Advisory Team",
+    tag: "Expertise",
+    titleLine1: "Specialist",
+    titleLine2: "Team",
     description:
-      "Experienced corporate consultants, government PRO officers, and IFRS accounting specialists aligning domestic UAE regulations with international standards.",
-    footnote: "Regulatory & financial precision",
+      "Our team selects relevant trade licenses that help in company incorporation. As your partner in assisting in setting up your business, we help in completing the paperwork to provide a solid footing in the business area of the UAE.",
+    footnote: "Solid footing across the UAE",
     icon: Users,
   },
   {
     number: "04",
     tag: "Integrity",
     titleLine1: "Transparency in",
-    titleLine2: "Every Dealing",
+    titleLine2: "Dealings",
     description:
-      "Itemized government and advisory fee schedules presented clearly upfront — aligned strictly with your commercial objectives and free from hidden charges.",
-    footnote: "Zero hidden charges or surprises",
+      "Our goals are aligned with our clients’ business objectives. We involve our trusted and proven resources that maintain transparency helping meet client expectations.",
+    footnote: "Aligned with client objectives",
     icon: ReceiptText,
   },
 ];
@@ -67,7 +67,7 @@ export function AboutPillarsSection() {
       className="bg-fluted-luxury py-20 text-white lg:py-28"
     >
       <div className="rma-container flex flex-col gap-12 lg:gap-16">
-        {/* Centered Eyebrow with Flanking Rules + 2-Line Headline */}
+        {/* Centered Eyebrow with Flanking Rules + 2-Line Headline & Why Choose Us Copy */}
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
           <div className="flex w-full items-center justify-center gap-5">
             <span
@@ -75,7 +75,7 @@ export function AboutPillarsSection() {
               aria-hidden="true"
             />
             <span className="text-[12px] font-medium uppercase leading-[16px] tracking-[0.28em] text-lavender/90 sm:text-[13px]">
-              Our Core Values
+              Why Choose Us?
             </span>
             <span
               className="hidden h-px w-20 bg-gradient-to-l from-transparent to-white/25 sm:block"
@@ -83,11 +83,30 @@ export function AboutPillarsSection() {
             />
           </div>
           <h2 className="text-balance text-[30px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[40px] lg:text-[48px]">
-            The Standards Behind
+            Peace of Mind and a Clear Route
             <br />
-            Every Client{" "}
-            <span className="text-gold-soft">Relationship</span>
+            to Your <span className="text-gold-soft">Business Goals</span>
           </h2>
+          <div className="mt-2 space-y-3.5 text-pretty text-[15px] leading-[1.72] text-lavender/90 sm:text-[16px]">
+            <p>
+              Selecting RichMan Associate is selecting peace of mind and a clear
+              route to your business goals. With us, you receive not only
+              guidance, but tangible recommendations and ongoing assurance at
+              every turn. We hope to transform complicated issues into simple
+              opportunities so you can concentrate on what you do best: managing
+              your business.
+            </p>
+            <p>
+              We know that founding and developing a business can be
+              intimidating, so we&apos;ve developed our strategy to be as
+              client-focused as possible. We take great pride in our one-on-one
+              approach, taking the time to really get to know your specific
+              requirements and adjust our plans accordingly. Our experienced
+              team has a comprehensive knowledge of domestic laws and global
+              best practices, enabling us to see potential issues ahead and
+              offer effective solutions.
+            </p>
+          </div>
         </div>
 
         {/* 4-Column Dark Luxury Glass Cards */}

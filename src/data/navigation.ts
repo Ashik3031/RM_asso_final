@@ -1,8 +1,16 @@
+export interface NavSubLinkItem {
+  title: string;
+  href: string;
+  sublabel?: string;
+}
+
 export interface NavLinkItem {
   title: string;
   href: string;
   description?: string;
   badge?: string;
+  childrenLabel?: string;
+  children?: NavSubLinkItem[];
 }
 
 export interface MegaMenuGroup {
@@ -53,6 +61,69 @@ export const PRIMARY_NAV: NavItem[] = [
               title: "Freezone Company Formation",
               href: "/company-formation/freezone",
               description: "100% foreign ownership, streamlined setup across 65+ UAE Free Zones.",
+              childrenLabel: "UAE Free Zones",
+              children: [
+                {
+                  title: "ADGM",
+                  href: "/company-formation/freezone/adgm",
+                  sublabel: "Abu Dhabi",
+                },
+                {
+                  title: "Ajman NuVentures (ANCFZ)",
+                  href: "/company-formation/freezone/ancfz",
+                  sublabel: "Ajman",
+                },
+                {
+                  title: "DIFC",
+                  href: "/company-formation/freezone/difc",
+                  sublabel: "Dubai",
+                },
+                {
+                  title: "DMCC Free Zone",
+                  href: "/company-formation/freezone/dmcc",
+                  sublabel: "Dubai",
+                },
+                {
+                  title: "Dubai Internet City (DIC)",
+                  href: "/company-formation/freezone/dubai-internet-city",
+                  sublabel: "Dubai",
+                },
+                {
+                  title: "Dubai Media City (DMC)",
+                  href: "/company-formation/freezone/dubai-media-city",
+                  sublabel: "Dubai",
+                },
+                {
+                  title: "IFZA Free Zone Dubai",
+                  href: "/company-formation/freezone/ifza",
+                  sublabel: "Dubai",
+                },
+                {
+                  title: "Jebel Ali Free Zone (JAFZA)",
+                  href: "/company-formation/freezone/jafza",
+                  sublabel: "Dubai",
+                },
+                {
+                  title: "Meydan Free Zone",
+                  href: "/company-formation/freezone/meydan",
+                  sublabel: "Dubai",
+                },
+                {
+                  title: "RAK Innovation City",
+                  href: "/company-formation/freezone/rak-innovation-city",
+                  sublabel: "Ras Al Khaimah",
+                },
+                {
+                  title: "RAKEZ",
+                  href: "/company-formation/freezone/rakez",
+                  sublabel: "Ras Al Khaimah",
+                },
+                {
+                  title: "Sharjah Media City (SHAMS)",
+                  href: "/company-formation/freezone/shams",
+                  sublabel: "Sharjah",
+                },
+              ],
             },
             {
               title: "Offshore Company Formation",

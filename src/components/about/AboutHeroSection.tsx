@@ -12,8 +12,8 @@ import { PAGE_IMAGES } from "@/data/page-images";
 const ABOUT_HERO_IMAGE = PAGE_IMAGES.aboutHero;
 
 const ABOUT_HEADLINE_LINES = [
-  { prefix: "Not Just Consultants.", highlight: "", suffix: "" },
-  { prefix: "Your Strategic ", highlight: "UAE", suffix: " Partner." },
+  { prefix: "About ", highlight: "Us", suffix: "" },
+  { prefix: "Your Trusted ", highlight: "UAE", suffix: " Partner." },
 ] as const;
 
 export function AboutHeroSection() {
@@ -294,29 +294,29 @@ export function AboutHeroSection() {
 
             {/* Editorial Subtitle */}
             <p className="rma-about-fade mt-4 max-w-2xl text-pretty text-[15.5px] leading-[1.68] text-lavender/95 sm:text-[17px] lg:mt-5 lg:text-[17.5px]">
-              RichMan Associate is a Dubai-based corporate consultancy built on
-              integrity, confidentiality, and one-on-one founder counsel across
-              the United Arab Emirates.
+              We are not just consultants at RichMan Associate; we are your
+              trusted partner in cutting through the intricacies of the business
+              environment of the UAE and beyond.
             </p>
 
             {/* Dual Rounded-Full Pill CTA Buttons (Centered) */}
             <div className="mt-7 flex w-full max-w-[340px] flex-col items-stretch justify-center gap-3.5 sm:w-auto sm:max-w-none sm:flex-row sm:items-center lg:mt-8 lg:gap-4">
-              <a
-                href="#meet-our-team"
+              <Link
+                href="/consultation"
                 className="rma-about-cta group inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#CFA54F] via-[#DFBC6F] to-[#E6C982] px-7 py-3 text-[14.5px] font-semibold tracking-[0.01em] text-[#190C20] shadow-[0_14px_32px_rgba(25,12,32,0.42)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB966] lg:min-h-[52px] lg:px-8 lg:text-[15px]"
               >
-                <span className="whitespace-nowrap">Meet Our Dubai Team</span>
+                <span className="whitespace-nowrap">Get A Free Quote</span>
                 <ArrowUpRight
                   className="h-[18px] w-[18px] shrink-0 text-[#190C20] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
-              </a>
+              </Link>
 
               <a
                 href="#our-story"
                 className="rma-about-cta group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-full border border-white/25 bg-[#2A182E]/50 px-6 py-3 text-[14.5px] font-medium tracking-[0.01em] text-white backdrop-blur-md transition-all duration-300 hover:border-[#DFB966]/80 hover:bg-[#2A182E]/80 hover:text-[#E6CA88] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB966] lg:min-h-[52px] lg:px-7 lg:text-[15px]"
               >
-                <span className="whitespace-nowrap">Our Story &amp; Values</span>
+                <span className="whitespace-nowrap">About RichMan Associate</span>
                 <ArrowDown
                   className="h-4 w-4 shrink-0 text-[#DFB966] transition-transform duration-300 group-hover:translate-y-0.5"
                   aria-hidden="true"

@@ -75,12 +75,15 @@ export function SolutionServiceView({
   };
   const { prefix, accent } = splitTitleAccent(service.title);
 
-  const heroStats = [
-    { label: "Coverage", value: "All UAE Emirates" },
-    { label: "Advisory Model", value: "Private Concierge" },
-    { label: "Confidentiality", value: "Strict Discretion" },
-    { label: "Track Record", value: "5,000+ Clients" },
-  ];
+  const heroStats =
+    service.heroStats && service.heroStats.length > 0
+      ? service.heroStats
+      : [
+          { label: "Coverage", value: "All UAE Emirates" },
+          { label: "Advisory Model", value: "Private Concierge" },
+          { label: "Confidentiality", value: "Strict Discretion" },
+          { label: "Track Record", value: "5,000+ Clients" },
+        ];
 
   return (
     <div className="rma-home-theme selection:bg-gold selection:text-plum-deep">
@@ -98,7 +101,7 @@ export function SolutionServiceView({
         backgroundImage={photos.hero}
         backgroundAlt={service.title}
         primaryCta={{
-          label: "Start Private Concierge",
+          label: service.primaryCtaLabel ?? "Start Private Concierge",
           href: "#consultation-section",
         }}
         secondaryCta={{
@@ -139,6 +142,21 @@ export function SolutionServiceView({
                   <p key={idx}>{para}</p>
                 ))}
               </div>
+              {service.overviewSubsections &&
+                service.overviewSubsections.length > 0 && (
+                  <div className="mt-2 space-y-4 border-t border-border-soft pt-5">
+                    {service.overviewSubsections.map((sub) => (
+                      <div key={sub.title} className="space-y-2">
+                        <h3 className="text-[21px] font-semibold leading-snug tracking-[-0.02em] text-plum sm:text-[24px]">
+                          {sub.title}
+                        </h3>
+                        <p className="text-[15px] leading-[1.74] text-body">
+                          {sub.body}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               {service.disclaimer && (
                 <div className="mt-2 flex items-start gap-3 rounded-2xl border border-gold/45 bg-[#FBF6EA] p-4.5 text-[13.5px] leading-[1.65] text-ink">
                   <AlertTriangle
@@ -180,37 +198,66 @@ export function SolutionServiceView({
           </div>
 
           {/* Warm Champagne Eligibility Banner */}
-          <FormationReveal delay={0.08}>
-            <div className="rounded-[22px] border border-[#E7DCC4] bg-[linear-gradient(95deg,#FFFFFF_0%,#FBF7EE_48%,#F4EBD7_100%)] p-6 shadow-[0_4px_20px_rgba(25,5,31,0.03)] sm:p-8">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-[19px] font-semibold text-plum sm:text-[21px]">
-                  {service.whoIsItForTitle}
-                </h3>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-dark">
-                  Eligibility &amp; Fit
-                </span>
+          {service.whoIsItFor.length > 0 && (
+            <FormationReveal delay={0.08}>
+              <div className="rounded-[22px] border border-[#E7DCC4] bg-[linear-gradient(95deg,#FFFFFF_0%,#FBF7EE_48%,#F4EBD7_100%)] p-6 shadow-[0_4px_20px_rgba(25,5,31,0.03)] sm:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-[19px] font-semibold text-plum sm:text-[21px]">
+                    {service.whoIsItForTitle}
+                  </h3>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-dark">
+                    Eligibility &amp; Scope
+                  </span>
+                </div>
+                {service.whoIsItForIntro && (
+                  <p className="mt-2.5 max-w-3xl text-[14.5px] leading-[1.68] text-body">
+                    {service.whoIsItForIntro}
+                  </p>
+                )}
+                <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {service.whoIsItFor.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-[13.5px] leading-[1.58] text-ink/90"
+                    >
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark"
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                {service.whoIsItForFooter && (
+                  <p className="mt-5 border-t border-[#E7DCC4] pt-4 text-[14px] leading-[1.68] text-body">
+                    {service.whoIsItForFooter}
+                  </p>
+                )}
               </div>
-              <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-                {service.whoIsItFor.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2.5 text-[13.5px] leading-[1.58] text-ink/90"
-                  >
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark"
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </FormationReveal>
+            </FormationReveal>
+          )}
 
           {/* Pastel Advantage Cards */}
+          {(service.highlightsTitle || service.highlightsIntro) && (
+            <FormationReveal className="max-w-3xl space-y-2 pt-2">
+              {service.highlightsTitle && (
+                <h3 className="text-balance text-[24px] font-semibold leading-[1.18] tracking-[-0.02em] text-plum sm:text-[30px]">
+                  {service.highlightsTitle}
+                </h3>
+              )}
+              {service.highlightsIntro && (
+                <p className="text-[15px] leading-[1.68] text-body">
+                  {service.highlightsIntro}
+                </p>
+              )}
+            </FormationReveal>
+          )}
+
           <FormationStagger
             className={`grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 ${
-              service.highlights.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"
+              service.highlights.length === 4
+                ? "lg:grid-cols-4"
+                : "lg:grid-cols-3"
             }`}
           >
             {service.highlights.map((h, idx) => {
@@ -238,43 +285,170 @@ export function SolutionServiceView({
         </div>
       </section>
 
-      {/* 03. FLUTED DARK CONCIERGE EXECUTION ROADMAP */}
-      <section
-        id="solution-roadmap"
-        className="bg-fluted-luxury py-20 text-white lg:py-24"
-      >
-        <div className="rma-container flex flex-col gap-10">
-          <FormationReveal className="mx-auto max-w-2xl text-center">
-            <span className="text-[11.5px] font-semibold uppercase tracking-[0.24em] text-gold-soft">
-              Concierge Execution
-            </span>
-            <h2 className="mt-2.5 text-balance text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[38px]">
-              {service.processTitle}
-            </h2>
-          </FormationReveal>
-
-          <FormationStagger className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {service.processSteps.map((st) => (
-              <FormationStaggerItem key={st.step} className="h-full">
-                <div className="group flex h-full flex-col justify-between gap-4 rounded-[22px] border border-white/16 bg-[#2B0E3D]/85 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-gold/55 hover:bg-[#35134B]/90">
-                  <div>
-                    <span className="text-[26px] font-semibold leading-none tracking-[-0.03em] text-gold-soft tabular-nums">
-                      {st.step}
-                    </span>
-                    <h3 className="mt-4 text-[18px] font-semibold text-white">
-                      {st.title}
-                    </h3>
-                    <p className="mt-2 text-[14px] leading-[1.65] text-lavender/85">
-                      {st.description}
-                    </p>
+      {/* 02B. OPTIONAL EDITORIAL & STRUCTURED SECTIONS (THEME-SYNCED) */}
+      {service.editorialSections &&
+        service.editorialSections.length > 0 &&
+        service.editorialSections.map((block, bIdx) => (
+          <section
+            key={block.title}
+            className={`border-b border-border-soft py-20 lg:py-24 ${
+              bIdx % 2 === 0 ? "bg-white" : "bg-surface-warm"
+            }`}
+          >
+            <div className="rma-container flex flex-col gap-8">
+              <FormationReveal className="max-w-3xl space-y-3">
+                {block.eyebrow && (
+                  <span className="block text-[11.5px] font-semibold uppercase tracking-[0.2em] text-gold-dark">
+                    {block.eyebrow}
+                  </span>
+                )}
+                <h2 className="text-balance text-[28px] font-semibold leading-[1.15] tracking-[-0.025em] text-plum sm:text-[36px]">
+                  {block.title}
+                </h2>
+                {block.paragraphs && block.paragraphs.length > 0 && (
+                  <div className="space-y-3.5 pt-1 text-[15.5px] leading-[1.76] text-body">
+                    {block.paragraphs.map((p, idx) => (
+                      <p key={idx}>{p}</p>
+                    ))}
                   </div>
-                  <span className="h-[2px] w-10 bg-gold/45 transition-all duration-300 group-hover:w-full group-hover:bg-gold" />
-                </div>
-              </FormationStaggerItem>
-            ))}
-          </FormationStagger>
-        </div>
-      </section>
+                )}
+              </FormationReveal>
+
+              {block.bullets && block.bullets.length > 0 && (
+                <FormationReveal>
+                  <ul className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                    {block.bullets.map((bullet) => (
+                      <li
+                        key={bullet}
+                        className="flex items-start gap-3 rounded-[18px] border border-border-soft bg-white p-5 text-[14px] leading-[1.6] text-ink shadow-[0_3px_14px_rgba(25,5,31,0.03)]"
+                      >
+                        <CheckCircle2
+                          className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark"
+                          aria-hidden="true"
+                        />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </FormationReveal>
+              )}
+
+              {block.subBlocks && block.subBlocks.length > 0 && (
+                <FormationStagger className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                  {block.subBlocks.map((sb) => (
+                    <FormationStaggerItem key={sb.title} className="h-full">
+                      <article className="flex h-full flex-col gap-2.5 rounded-[20px] border border-border-soft bg-white p-6 shadow-[0_4px_18px_rgba(25,5,31,0.03)]">
+                        <h3 className="text-[18.5px] font-semibold text-plum">
+                          {sb.title}
+                        </h3>
+                        <p className="whitespace-pre-line text-[14.5px] leading-[1.72] text-body">
+                          {sb.body}
+                        </p>
+                      </article>
+                    </FormationStaggerItem>
+                  ))}
+                </FormationStagger>
+              )}
+
+              {block.table && (
+                <FormationReveal>
+                  <div className="max-w-2xl overflow-x-auto rounded-[22px] border border-border-soft bg-white shadow-[0_12px_36px_rgba(25,5,31,0.05)]">
+                    <table className="w-full border-collapse text-left text-[14.5px]">
+                      <thead>
+                        <tr className="bg-plum text-white">
+                          {block.table.headers.map((header, hIdx) => (
+                            <th
+                              key={`${header}-${hIdx}`}
+                              scope="col"
+                              className="px-6 py-4 font-semibold"
+                            >
+                              {header}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border-soft">
+                        {block.table.rows.map((row, rIdx) => (
+                          <tr
+                            key={rIdx}
+                            className="transition-colors hover:bg-surface-warm/50"
+                          >
+                            <th
+                              scope="row"
+                              className="px-6 py-4 font-semibold text-plum"
+                            >
+                              {row[0]}
+                            </th>
+                            <td className="px-6 py-4 text-right font-semibold text-gold-dark tabular-nums">
+                              {row[1]}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </FormationReveal>
+              )}
+
+              {block.footerNote && (
+                <p className="max-w-3xl text-[15px] leading-[1.72] text-body">
+                  {block.footerNote}
+                </p>
+              )}
+            </div>
+          </section>
+        ))}
+
+      {/* 03. FLUTED DARK CONCIERGE EXECUTION ROADMAP */}
+      {service.processSteps.length > 0 && (
+        <section
+          id="solution-roadmap"
+          className="bg-fluted-luxury py-20 text-white lg:py-24"
+        >
+          <div className="rma-container flex flex-col gap-10">
+            <FormationReveal className="mx-auto max-w-2xl text-center">
+              <span className="text-[11.5px] font-semibold uppercase tracking-[0.24em] text-gold-soft">
+                Concierge Execution
+              </span>
+              <h2 className="mt-2.5 text-balance text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[38px]">
+                {service.processTitle}
+              </h2>
+              {service.processIntro && (
+                <p className="mt-3 text-[15px] leading-[1.7] text-lavender/90">
+                  {service.processIntro}
+                </p>
+              )}
+            </FormationReveal>
+
+            <FormationStagger
+              className={`grid grid-cols-1 gap-5 md:grid-cols-2 ${
+                service.processSteps.length === 4
+                  ? "lg:grid-cols-4"
+                  : "lg:grid-cols-3"
+              }`}
+            >
+              {service.processSteps.map((st) => (
+                <FormationStaggerItem key={st.step} className="h-full">
+                  <div className="group flex h-full flex-col justify-between gap-4 rounded-[22px] border border-white/16 bg-[#2B0E3D]/85 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-gold/55 hover:bg-[#35134B]/90">
+                    <div>
+                      <span className="text-[26px] font-semibold leading-none tracking-[-0.03em] text-gold-soft tabular-nums">
+                        {st.step}
+                      </span>
+                      <h3 className="mt-4 text-[18px] font-semibold text-white">
+                        {st.title}
+                      </h3>
+                      <p className="mt-2 text-[14px] leading-[1.65] text-lavender/85">
+                        {st.description}
+                      </p>
+                    </div>
+                    <span className="h-[2px] w-10 bg-gold/45 transition-all duration-300 group-hover:w-full group-hover:bg-gold" />
+                  </div>
+                </FormationStaggerItem>
+              ))}
+            </FormationStagger>
+          </div>
+        </section>
+      )}
 
       {/* 04. REQUIREMENTS + CONCIERGE ASSURANCE */}
       <section className="bg-white py-20 lg:py-24">
@@ -325,21 +499,44 @@ export function SolutionServiceView({
                   <h3 className="mt-2 text-[22px] font-semibold text-plum">
                     {service.whyRichManTitle}
                   </h3>
-                  <div className="mt-5 space-y-4">
-                    {service.whyRichManPoints.map((pt) => (
-                      <div
-                        key={pt.title}
-                        className="rounded-2xl border border-[#E5D5B2] bg-white/85 p-4.5"
-                      >
-                        <p className="text-[14.5px] font-semibold text-plum">
-                          {pt.title}
-                        </p>
-                        <p className="mt-1 text-[13.5px] leading-[1.6] text-body">
-                          {pt.description}
-                        </p>
+                  {service.whyRichManParagraphs &&
+                    service.whyRichManParagraphs.length > 0 && (
+                      <div className="mt-4 space-y-3.5 text-[14.5px] leading-[1.7] text-body">
+                        {service.whyRichManParagraphs.map((p, idx) => (
+                          <p key={idx}>{p}</p>
+                        ))}
                       </div>
-                    ))}
-                  </div>
+                    )}
+                  {service.whyRichManPoints.length > 0 && (
+                    <div className="mt-5 space-y-4">
+                      {service.whyRichManPoints.map((pt) => (
+                        <div
+                          key={pt.title}
+                          className="rounded-2xl border border-[#E5D5B2] bg-white/85 p-4.5"
+                        >
+                          <p className="text-[14.5px] font-semibold text-plum">
+                            {pt.title}
+                          </p>
+                          <p className="mt-1 text-[13.5px] leading-[1.6] text-body">
+                            {pt.description}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {service.whyRichManFooterBullets &&
+                    service.whyRichManFooterBullets.length > 0 && (
+                      <ul className="mt-5 flex flex-wrap gap-2 border-t border-[#E5D5B2] pt-4">
+                        {service.whyRichManFooterBullets.map((item) => (
+                          <li
+                            key={item}
+                            className="rounded-full border border-[#E5D5B2] bg-white/90 px-3.5 py-1 text-[12.5px] font-medium text-plum"
+                          >
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                 </div>
               </div>
             </FormationReveal>

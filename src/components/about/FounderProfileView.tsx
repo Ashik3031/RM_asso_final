@@ -128,10 +128,11 @@ export function FounderProfileView({ founder }: FounderProfileViewProps) {
           <div className="relative z-10 mt-5 w-full select-none [container-type:inline-size] sm:mt-7 lg:mt-4 xl:mt-6 2xl:mt-8">
             <h1
               className={`w-full whitespace-nowrap text-center font-black uppercase italic leading-[0.88] text-[#F6F2EC] -skew-x-[7deg] ${isLongName
-                  ? "text-[8.1cqw] tracking-[-0.048em] scale-y-[1.45] sm:text-[8.3cqw] lg:text-[8.2cqw] xl:scale-y-[1.58] xl:text-[8.4cqw]"
-                  : "text-[12.2cqw] tracking-[-0.042em] scale-y-[1.35] sm:text-[12.4cqw] lg:text-[12.2cqw] xl:scale-y-[1.45] xl:text-[12.6cqw]"
+                ? "text-[6.8cqw] tracking-[-0.025em] scale-y-[1.36] sm:text-[7cqw] lg:text-[6.9cqw] xl:scale-y-[1.46] xl:text-[7.1cqw]"
+                : "text-[10.2cqw] tracking-[-0.022em] scale-y-[1.28] sm:text-[10.5cqw] lg:text-[10.3cqw] xl:scale-y-[1.38] xl:text-[10.7cqw]"
                 }`}
               style={{
+                wordSpacing: isLongName ? "0.26em" : "0.24em",
                 textShadow: "0 12px 40px rgba(14, 3, 24, 0.35)",
               }}
             >

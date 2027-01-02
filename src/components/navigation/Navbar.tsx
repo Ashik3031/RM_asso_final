@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Menu,
   X,
   ArrowRight,
@@ -13,7 +15,7 @@ import {
   Phone,
   MessageSquare,
 } from "lucide-react";
-import { PRIMARY_NAV, type NavItem } from "@/data/navigation";
+import { PRIMARY_NAV, type NavItem, type NavLinkItem } from "@/data/navigation";
 import { COMPANY } from "@/data/company";
 import { BrandLogo } from "@/components/shared/BrandLogo";
 import { cn } from "@/lib/utils";
@@ -25,17 +27,22 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [visible, setVisible] = useState(true);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [activeSubHref, setActiveSubHref] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+  const [mobileSubExpanded, setMobileSubExpanded] = useState<string | null>(null);
   const [lastPathname, setLastPathname] = useState(pathname);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const subOpenTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const lastScrollYRef = useRef(0);
 
   if (pathname !== lastPathname) {
     setLastPathname(pathname);
     setOpenMenu(null);
+    setActiveSubHref(null);
     setMobileOpen(false);
+    setMobileSubExpanded(null);
     setVisible(true);
   }
 
@@ -74,12 +81,14 @@ export function Navbar() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpenMenu(null);
+        setActiveSubHref(null);
         setMobileOpen(false);
       }
     };
     const onClickOutside = (e: MouseEvent) => {
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
         setOpenMenu(null);
+        setActiveSubHref(null);
       }
     };
     document.addEventListener("keydown", onKeyDown);
@@ -87,6 +96,8 @@ export function Navbar() {
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("mousedown", onClickOutside);
+      if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
+      if (subOpenTimeoutRef.current) clearTimeout(subOpenTimeoutRef.current);
     };
   }, []);
 
@@ -121,16 +132,45 @@ export function Navbar() {
 
   const handleMouseEnter = (label: string) => {
     if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
+    if (subOpenTimeoutRef.current) clearTimeout(subOpenTimeoutRef.current);
+    if (openMenu !== label) setActiveSubHref(null);
     setOpenMenu(label);
   };
 
   const handleMouseLeave = () => {
+    if (subOpenTimeoutRef.current) clearTimeout(subOpenTimeoutRef.current);
     closeTimeoutRef.current = setTimeout(() => {
       setOpenMenu(null);
+      setActiveSubHref(null);
     }, 140);
   };
 
+  const handleSubItemEnter = (link: NavLinkItem) => {
+    if (subOpenTimeoutRef.current) clearTimeout(subOpenTimeoutRef.current);
+    if (link.children?.length) {
+      if (activeSubHref === link.href) return;
+      subOpenTimeoutRef.current = setTimeout(() => {
+        setActiveSubHref(link.href);
+      }, 90);
+    } else if (activeSubHref) {
+      setActiveSubHref(null);
+    }
+  };
+
+  const handleSubItemLeave = () => {
+    if (subOpenTimeoutRef.current) clearTimeout(subOpenTimeoutRef.current);
+  };
+
+  const closeAllDesktopMenus = () => {
+    if (subOpenTimeoutRef.current) clearTimeout(subOpenTimeoutRef.current);
+    setOpenMenu(null);
+    setActiveSubHref(null);
+  };
+
   const activeMega = PRIMARY_NAV.find((n) => n.label === openMenu)?.megaMenu;
+  const activeSubItem: NavLinkItem | undefined = activeMega?.groups
+    .flatMap((g) => g.items)
+    .find((item) => item.href === activeSubHref && item.children?.length);
 
   return (
     <>
@@ -213,7 +253,10 @@ export function Navbar() {
                       type="button"
                       aria-expanded={isOpen}
                       aria-controls={`mega-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
-                      onClick={() => setOpenMenu(isOpen ? null : item.label)}
+                      onClick={() => {
+                        setActiveSubHref(null);
+                        setOpenMenu(isOpen ? null : item.label);
+                      }}
                       className={cn(
                         "relative inline-flex cursor-pointer items-center gap-0.5 px-0.5 py-2 text-[12px] font-normal leading-none tracking-[-0.01em] whitespace-nowrap transition-colors min-[1180px]:gap-1 min-[1180px]:px-1 min-[1180px]:text-[13px] xl:text-[14px] min-[1440px]:text-[15.5px] 2xl:text-[16px]",
                         isOpen || active
@@ -298,7 +341,14 @@ export function Navbar() {
             >
               <div className="rma-container grid grid-cols-12 gap-6 py-7 xl:gap-8 xl:py-8 min-[1440px]:gap-12">
                 {/* Featured Callout */}
-                <div className="col-span-4 flex flex-col justify-between rounded-lg border border-soft-grey bg-surface p-5 xl:p-6">
+                <div
+                  onMouseEnter={() => {
+                    if (subOpenTimeoutRef.current)
+                      clearTimeout(subOpenTimeoutRef.current);
+                    if (activeSubHref) setActiveSubHref(null);
+                  }}
+                  className="col-span-4 flex flex-col justify-between rounded-lg border border-soft-grey bg-surface p-5 xl:p-6"
+                >
                   <div>
                     <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-cobalt">
                       {activeMega.featured.eyebrow}
@@ -312,7 +362,7 @@ export function Navbar() {
                   </div>
                   <Link
                     href={activeMega.featured.ctaHref}
-                    onClick={() => setOpenMenu(null)}
+                    onClick={closeAllDesktopMenus}
                     className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-cobalt hover:text-navy"
                   >
                     <span>{activeMega.featured.ctaLabel}</span>
@@ -327,52 +377,223 @@ export function Navbar() {
                     activeMega.groups.length === 3 ? "grid-cols-3" : "grid-cols-2"
                   )}
                 >
-                  {activeMega.groups.map((group) => (
-                    <div key={group.groupTitle}>
-                      <p className="mb-3 border-b border-soft-grey pb-2 text-xs font-bold uppercase tracking-[0.15em] text-navy">
-                        {group.groupTitle}
-                      </p>
-                      <ul className="space-y-1.5">
-                        {group.items.map((link) => {
-                          const isLinkActive = pathname === link.href;
-                          return (
-                            <li key={link.href}>
+                  {activeMega.groups.map((group, groupIdx) => {
+                    // When a nested sub-menu (e.g. Freezone Company Formation -> 12 UAE Free Zones)
+                    // is open inside a 3-column mega menu, keep column 1 anchored and render the
+                    // sub-menu cleanly across columns 2 & 3 without shifting height or overflowing.
+                    if (activeSubItem && activeMega.groups.length === 3) {
+                      if (groupIdx === 1) {
+                        return (
+                          <motion.div
+                            key={`submenu-${activeSubItem.href}`}
+                            initial={
+                              prefersReduced
+                                ? { opacity: 1 }
+                                : { opacity: 0, x: 6 }
+                            }
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.16, ease: "easeOut" }}
+                            className="col-span-2 border-l border-soft-grey pl-5 xl:pl-6"
+                          >
+                            <div className="mb-3 flex items-center justify-between gap-3 border-b border-soft-grey pb-2">
+                              <div className="flex items-center gap-2">
+                                <button
+                                  type="button"
+                                  onClick={() => setActiveSubHref(null)}
+                                  aria-label="Back to licenses and specialized activities"
+                                  className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded border border-soft-grey bg-surface text-navy transition-colors hover:border-cobalt/40 hover:text-cobalt"
+                                >
+                                  <ChevronLeft
+                                    className="h-3.5 w-3.5"
+                                    aria-hidden="true"
+                                  />
+                                </button>
+                                <p className="text-xs font-bold uppercase tracking-[0.15em] text-navy">
+                                  {activeSubItem.childrenLabel ??
+                                    activeSubItem.title}
+                                </p>
+                                <span className="rounded bg-gold/20 px-1.5 py-0.5 text-[0.65rem] font-semibold text-navy">
+                                  {activeSubItem.children?.length}
+                                </span>
+                              </div>
                               <Link
-                                href={link.href}
-                                onClick={() => setOpenMenu(null)}
-                                aria-current={isLinkActive ? "page" : undefined}
-                                className={cn(
-                                  "group block rounded-md p-2 transition-colors hover:bg-surface",
-                                  isLinkActive && "bg-surface"
-                                )}
+                                href={activeSubItem.href}
+                                onClick={closeAllDesktopMenus}
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-cobalt transition-colors hover:text-navy"
                               >
-                                <div className="flex items-center justify-between gap-2">
-                                  <span
-                                    className={cn(
-                                      "text-sm font-semibold transition-colors group-hover:text-cobalt",
-                                      isLinkActive ? "text-cobalt" : "text-ink"
-                                    )}
+                                <span>All Freezones</span>
+                                <ArrowRight
+                                  className="h-3.5 w-3.5"
+                                  aria-hidden="true"
+                                />
+                              </Link>
+                            </div>
+
+                            <ul className="grid grid-cols-2 gap-x-2.5 gap-y-1 xl:gap-x-3.5">
+                              {activeSubItem.children?.map((child) => {
+                                const isChildActive = pathname === child.href;
+                                return (
+                                  <li key={child.href}>
+                                    <Link
+                                      href={child.href}
+                                      onClick={closeAllDesktopMenus}
+                                      aria-current={
+                                        isChildActive ? "page" : undefined
+                                      }
+                                      className={cn(
+                                        "group flex items-center justify-between gap-2 rounded-md px-2.5 py-2 transition-colors hover:bg-surface",
+                                        isChildActive && "bg-surface"
+                                      )}
+                                    >
+                                      <div className="min-w-0">
+                                        <span
+                                          className={cn(
+                                            "block text-[13px] font-semibold leading-snug transition-colors group-hover:text-cobalt",
+                                            isChildActive
+                                              ? "text-cobalt"
+                                              : "text-ink"
+                                          )}
+                                        >
+                                          {child.title}
+                                        </span>
+                                        {child.sublabel && (
+                                          <span className="mt-0.5 block text-[11px] leading-tight text-body/80">
+                                            {child.sublabel}
+                                          </span>
+                                        )}
+                                      </div>
+                                      <ArrowUpRight
+                                        className={cn(
+                                          "h-3.5 w-3.5 shrink-0 transition-all duration-150",
+                                          isChildActive
+                                            ? "text-cobalt opacity-100"
+                                            : "text-body/45 opacity-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cobalt group-hover:opacity-100"
+                                        )}
+                                        aria-hidden="true"
+                                      />
+                                    </Link>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </motion.div>
+                        );
+                      }
+                      if (groupIdx === 2) {
+                        return null;
+                      }
+                    }
+
+                    return (
+                      <div key={group.groupTitle}>
+                        <p className="mb-3 border-b border-soft-grey pb-2 text-xs font-bold uppercase tracking-[0.15em] text-navy">
+                          {group.groupTitle}
+                        </p>
+                        <ul className="space-y-1.5">
+                          {group.items.map((link) => {
+                            const hasChildren = Boolean(link.children?.length);
+                            const isSubOpen = activeSubHref === link.href;
+                            const isLinkActive =
+                              pathname === link.href ||
+                              (hasChildren &&
+                                pathname.startsWith(`${link.href}/`));
+
+                            return (
+                              <li
+                                key={link.href}
+                                onMouseEnter={() => handleSubItemEnter(link)}
+                                onMouseLeave={handleSubItemLeave}
+                              >
+                                <div
+                                  className={cn(
+                                    "group rounded-md p-2 transition-colors hover:bg-surface",
+                                    (isLinkActive || isSubOpen) && "bg-surface",
+                                    isSubOpen && "ring-1 ring-soft-grey"
+                                  )}
+                                >
+                                  <Link
+                                    href={link.href}
+                                    onClick={closeAllDesktopMenus}
+                                    aria-current={
+                                      isLinkActive ? "page" : undefined
+                                    }
+                                    className="block"
                                   >
-                                    {link.title}
-                                  </span>
-                                  {link.badge && (
-                                    <span className="rounded bg-gold/20 px-1.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide text-navy">
-                                      {link.badge}
-                                    </span>
+                                    <div className="flex items-center justify-between gap-2">
+                                      <span
+                                        className={cn(
+                                          "text-sm font-semibold transition-colors group-hover:text-cobalt",
+                                          isLinkActive || isSubOpen
+                                            ? "text-cobalt"
+                                            : "text-ink"
+                                        )}
+                                      >
+                                        {link.title}
+                                      </span>
+                                      {link.badge ? (
+                                        <span className="shrink-0 rounded bg-gold/20 px-1.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide text-navy">
+                                          {link.badge}
+                                        </span>
+                                      ) : hasChildren ? (
+                                        <ChevronRight
+                                          className={cn(
+                                            "h-4 w-4 shrink-0 transition-transform duration-150",
+                                            isSubOpen
+                                              ? "translate-x-0.5 text-cobalt"
+                                              : "text-body/55 group-hover:translate-x-0.5 group-hover:text-cobalt"
+                                          )}
+                                          aria-hidden="true"
+                                        />
+                                      ) : null}
+                                    </div>
+                                    {link.description && (
+                                      <p className="mt-0.5 text-xs leading-snug text-body">
+                                        {link.description}
+                                      </p>
+                                    )}
+                                  </Link>
+
+                                  {hasChildren && (
+                                    <button
+                                      type="button"
+                                      aria-expanded={isSubOpen}
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        if (subOpenTimeoutRef.current)
+                                          clearTimeout(
+                                            subOpenTimeoutRef.current
+                                          );
+                                        setActiveSubHref(
+                                          isSubOpen ? null : link.href
+                                        );
+                                      }}
+                                      className={cn(
+                                        "mt-2 inline-flex cursor-pointer items-center gap-1 rounded px-2 py-0.5 text-[0.68rem] font-semibold uppercase tracking-wide transition-colors",
+                                        isSubOpen
+                                          ? "bg-navy text-white"
+                                          : "bg-gold/20 text-navy hover:bg-gold/35"
+                                      )}
+                                    >
+                                      <span>
+                                        {link.children?.length} Free Zones
+                                      </span>
+                                      <ChevronRight
+                                        className={cn(
+                                          "h-3 w-3 transition-transform duration-150",
+                                          isSubOpen && "translate-x-0.5"
+                                        )}
+                                        aria-hidden="true"
+                                      />
+                                    </button>
                                   )}
                                 </div>
-                                {link.description && (
-                                  <p className="mt-0.5 text-xs leading-snug text-body">
-                                    {link.description}
-                                  </p>
-                                )}
-                              </Link>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
-                  ))}
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </motion.div>
@@ -495,26 +716,158 @@ export function Navbar() {
                                   </p>
                                   <ul className="space-y-1">
                                     {g.items.map((sub) => {
-                                      const isSubActive = pathname === sub.href;
+                                      const hasChildren = Boolean(
+                                        sub.children?.length
+                                      );
+                                      const isSubActive =
+                                        pathname === sub.href ||
+                                        (hasChildren &&
+                                          pathname.startsWith(`${sub.href}/`));
+                                      const isMobileSubOpen =
+                                        mobileSubExpanded === sub.href;
+
+                                      if (!hasChildren) {
+                                        return (
+                                          <li key={sub.href}>
+                                            <Link
+                                              href={sub.href}
+                                              onClick={() =>
+                                                setMobileOpen(false)
+                                              }
+                                              className={cn(
+                                                "flex min-h-[42px] items-center justify-between gap-2 rounded-xl px-3 py-2 text-[14px] font-medium transition-colors",
+                                                isSubActive
+                                                  ? "bg-gold-soft/15 text-gold-soft"
+                                                  : "text-white/85 hover:bg-white/[0.06] hover:text-white"
+                                              )}
+                                            >
+                                              <span>{sub.title}</span>
+                                              {sub.badge && (
+                                                <span className="rounded-full border border-gold-soft/40 bg-gold-soft/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-gold-soft">
+                                                  {sub.badge}
+                                                </span>
+                                              )}
+                                            </Link>
+                                          </li>
+                                        );
+                                      }
+
                                       return (
                                         <li key={sub.href}>
-                                          <Link
-                                            href={sub.href}
-                                            onClick={() => setMobileOpen(false)}
+                                          <div
                                             className={cn(
-                                              "flex min-h-[42px] items-center justify-between gap-2 rounded-xl px-3 py-2 text-[14px] font-medium transition-colors",
-                                              isSubActive
-                                                ? "bg-gold-soft/15 text-gold-soft"
-                                                : "text-white/85 hover:bg-white/[0.06] hover:text-white"
+                                              "flex min-h-[42px] items-center justify-between gap-2 rounded-xl pl-3 pr-1.5 py-1 transition-colors",
+                                              isSubActive || isMobileSubOpen
+                                                ? "bg-gold-soft/15"
+                                                : "hover:bg-white/[0.06]"
                                             )}
                                           >
-                                            <span>{sub.title}</span>
-                                            {sub.badge && (
-                                              <span className="rounded-full border border-gold-soft/40 bg-gold-soft/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-gold-soft">
-                                                {sub.badge}
+                                            <Link
+                                              href={sub.href}
+                                              onClick={() =>
+                                                setMobileOpen(false)
+                                              }
+                                              className={cn(
+                                                "flex-1 py-1.5 text-[14px] font-medium transition-colors",
+                                                isSubActive || isMobileSubOpen
+                                                  ? "text-gold-soft"
+                                                  : "text-white/85 hover:text-white"
+                                              )}
+                                            >
+                                              {sub.title}
+                                            </Link>
+                                            <button
+                                              type="button"
+                                              aria-expanded={isMobileSubOpen}
+                                              onClick={() =>
+                                                setMobileSubExpanded(
+                                                  isMobileSubOpen
+                                                    ? null
+                                                    : sub.href
+                                                )
+                                              }
+                                              className={cn(
+                                                "inline-flex min-h-[32px] shrink-0 cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors",
+                                                isMobileSubOpen
+                                                  ? "border-gold-soft/60 bg-gold-soft/20 text-gold-soft"
+                                                  : "border-gold-soft/30 bg-gold-soft/10 text-gold-soft/90 hover:border-gold-soft/60"
+                                              )}
+                                            >
+                                              <span>
+                                                {sub.children?.length} Zones
                                               </span>
+                                              <ChevronDown
+                                                className={cn(
+                                                  "h-3.5 w-3.5 transition-transform duration-200",
+                                                  isMobileSubOpen &&
+                                                    "rotate-180"
+                                                )}
+                                                aria-hidden="true"
+                                              />
+                                            </button>
+                                          </div>
+
+                                          <AnimatePresence initial={false}>
+                                            {isMobileSubOpen && (
+                                              <motion.div
+                                                initial={
+                                                  prefersReduced
+                                                    ? { opacity: 1 }
+                                                    : { opacity: 0, height: 0 }
+                                                }
+                                                animate={{
+                                                  opacity: 1,
+                                                  height: "auto",
+                                                }}
+                                                exit={
+                                                  prefersReduced
+                                                    ? { opacity: 0 }
+                                                    : { opacity: 0, height: 0 }
+                                                }
+                                                transition={{
+                                                  duration: 0.18,
+                                                  ease: "easeOut",
+                                                }}
+                                                className="overflow-hidden"
+                                              >
+                                                <ul className="ml-3 mt-1.5 space-y-0.5 border-l border-gold-soft/25 pl-3">
+                                                  {sub.children?.map(
+                                                    (child) => {
+                                                      const isChildActive =
+                                                        pathname === child.href;
+                                                      return (
+                                                        <li key={child.href}>
+                                                          <Link
+                                                            href={child.href}
+                                                            onClick={() =>
+                                                              setMobileOpen(
+                                                                false
+                                                              )
+                                                            }
+                                                            className={cn(
+                                                              "flex min-h-[38px] items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[13px] transition-colors",
+                                                              isChildActive
+                                                                ? "bg-gold-soft/15 font-semibold text-gold-soft"
+                                                                : "text-white/80 hover:bg-white/[0.06] hover:text-white"
+                                                            )}
+                                                          >
+                                                            <span className="truncate">
+                                                              {child.title}
+                                                            </span>
+                                                            {child.sublabel && (
+                                                              <span className="shrink-0 text-[11px] text-white/45">
+                                                                {child.sublabel}
+                                                              </span>
+                                                            )}
+                                                          </Link>
+                                                        </li>
+                                                      );
+                                                    }
+                                                  )}
+                                                </ul>
+                                              </motion.div>
                                             )}
-                                          </Link>
+                                          </AnimatePresence>
                                         </li>
                                       );
                                     })}

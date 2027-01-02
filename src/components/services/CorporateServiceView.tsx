@@ -106,7 +106,7 @@ export function CorporateServiceView({
         backgroundImage={heroBg}
         backgroundAlt={service.title}
         primaryCta={{
-          label: "Request Tailored Proposal",
+          label: service.primaryCtaLabel ?? "Request Tailored Proposal",
           href: "#consultation-section",
         }}
         secondaryCta={
@@ -152,6 +152,22 @@ export function CorporateServiceView({
                   <p key={idx}>{para}</p>
                 ))}
               </div>
+
+              {service.overviewSubsections &&
+                service.overviewSubsections.length > 0 && (
+                  <div className="mt-2 space-y-4 border-t border-border-soft pt-5">
+                    {service.overviewSubsections.map((sub) => (
+                      <div key={sub.title} className="space-y-2">
+                        <h3 className="text-[21px] font-semibold leading-snug tracking-[-0.02em] text-plum sm:text-[24px]">
+                          {sub.title}
+                        </h3>
+                        <p className="text-[15px] leading-[1.74] text-body">
+                          {sub.body}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
               {service.disclaimer && (
                 <div className="mt-1 flex items-start gap-3 rounded-2xl border border-gold/45 bg-[#FBF6EA] p-4.5 text-[13.5px] leading-[1.65] text-ink">
@@ -211,10 +227,27 @@ export function CorporateServiceView({
             </FormationReveal>
           </div>
 
-          {/* 4 Pastel Shade Core Deliverables */}
+          {/* Pastel Shade Core Deliverables */}
+          {(service.highlightsTitle || service.highlightsIntro) && (
+            <FormationReveal className="max-w-3xl space-y-2 pt-2">
+              {service.highlightsTitle && (
+                <h3 className="text-balance text-[24px] font-semibold leading-[1.18] tracking-[-0.02em] text-plum sm:text-[30px]">
+                  {service.highlightsTitle}
+                </h3>
+              )}
+              {service.highlightsIntro && (
+                <p className="text-[15px] leading-[1.68] text-body">
+                  {service.highlightsIntro}
+                </p>
+              )}
+            </FormationReveal>
+          )}
+
           <FormationStagger
             className={`grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 ${
-              service.highlights.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"
+              service.highlights.length === 3 || service.highlights.length >= 5
+                ? "lg:grid-cols-3"
+                : "lg:grid-cols-4"
             }`}
           >
             {service.highlights.map((h, idx) => {
@@ -242,14 +275,161 @@ export function CorporateServiceView({
         </div>
       </section>
 
-      {/* 03. ACCOUNTING MATRIX / OPTIONS / COMPARISON */}
-      {service.variant === "accounting" && (
+      {/* 03. ACCOUNTING MATRIX / OPTIONS / COMPARISON / EDITORIAL SECTIONS */}
+      {service.slug === "accounting" && (
         <section className="border-y border-border-soft bg-white py-20 lg:py-24">
           <div className="rma-container">
             <AccountingMatrixTable />
           </div>
         </section>
       )}
+
+      {service.editorialSections &&
+        service.editorialSections.length > 0 &&
+        service.editorialSections.map((block, bIdx) => (
+          <section
+            key={block.title}
+            className={`border-b border-border-soft py-20 lg:py-24 ${
+              bIdx % 2 === 0 ? "bg-surface-warm" : "bg-white"
+            }`}
+          >
+            <div className="rma-container flex flex-col gap-8">
+              <FormationReveal className="max-w-3xl space-y-3">
+                {block.eyebrow && (
+                  <span className="block text-[11.5px] font-semibold uppercase tracking-[0.2em] text-gold-dark">
+                    {block.eyebrow}
+                  </span>
+                )}
+                <h2 className="text-balance text-[28px] font-semibold leading-[1.15] tracking-[-0.025em] text-plum sm:text-[36px]">
+                  {block.title}
+                </h2>
+                {block.paragraphs && block.paragraphs.length > 0 && (
+                  <div className="space-y-3.5 pt-1 text-[15.5px] leading-[1.76] text-body">
+                    {block.paragraphs.map((p, idx) => (
+                      <p key={idx}>{p}</p>
+                    ))}
+                  </div>
+                )}
+              </FormationReveal>
+
+              {block.bullets && block.bullets.length > 0 && (
+                <FormationReveal>
+                  <ul className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+                    {block.bullets.map((bullet) => (
+                      <li
+                        key={bullet}
+                        className="flex items-start gap-3 rounded-[18px] border border-border-soft bg-white p-5 text-[14px] font-medium leading-[1.58] text-plum shadow-[0_3px_14px_rgba(25,5,31,0.03)]"
+                      >
+                        <CheckCircle2
+                          className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark"
+                          aria-hidden="true"
+                        />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </FormationReveal>
+              )}
+
+              {block.subBlocks && block.subBlocks.length > 0 && (
+                <FormationStagger
+                  className={`grid grid-cols-1 gap-5 ${
+                    block.subBlocks.length === 3
+                      ? "md:grid-cols-3"
+                      : block.subBlocks.length === 1
+                        ? "max-w-4xl"
+                        : "md:grid-cols-2"
+                  }`}
+                >
+                  {block.subBlocks.map((sb) => (
+                    <FormationStaggerItem key={sb.title} className="h-full">
+                      <article className="flex h-full flex-col gap-2.5 rounded-[20px] border border-border-soft bg-white p-6 shadow-[0_4px_18px_rgba(25,5,31,0.03)]">
+                        <h3 className="text-[18.5px] font-semibold text-plum">
+                          {sb.title}
+                        </h3>
+                        <p className="text-[14.5px] leading-[1.72] text-body">
+                          {sb.body}
+                        </p>
+                      </article>
+                    </FormationStaggerItem>
+                  ))}
+                </FormationStagger>
+              )}
+
+              {block.table && (
+                <FormationReveal>
+                  <div className="overflow-x-auto rounded-[22px] border border-border-soft bg-white shadow-[0_12px_36px_rgba(25,5,31,0.05)]">
+                    <table className="w-full min-w-[600px] border-collapse text-left text-[14px]">
+                      <thead>
+                        <tr className="bg-plum text-white">
+                          {block.table.headers.map((header, hIdx) => (
+                            <th
+                              key={`${header}-${hIdx}`}
+                              scope="col"
+                              className="px-6 py-4 font-semibold"
+                            >
+                              {header}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border-soft">
+                        {block.table.rows.map((row, rIdx) => (
+                          <tr
+                            key={rIdx}
+                            className="transition-colors hover:bg-surface-warm/50"
+                          >
+                            {row.map((cell, cIdx) =>
+                              cIdx === 0 ? (
+                                <th
+                                  key={cIdx}
+                                  scope="row"
+                                  className="w-[30%] px-6 py-4 font-semibold text-plum"
+                                >
+                                  {cell}
+                                </th>
+                              ) : (
+                                <td
+                                  key={cIdx}
+                                  className="px-6 py-4 leading-[1.65] text-body"
+                                >
+                                  {cell}
+                                </td>
+                              )
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </FormationReveal>
+              )}
+
+              {block.footerNote && (
+                <p className="max-w-3xl text-[15px] leading-[1.72] text-body">
+                  {block.footerNote}
+                </p>
+              )}
+              {block.cta && (
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-[#E7DCC4] bg-[linear-gradient(95deg,#FFFFFF_0%,#FBF7EE_55%,#F4EBD7_100%)] px-6 py-5">
+                  <p className="text-[18px] font-semibold text-plum">
+                    {block.cta.heading}
+                  </p>
+                  <Link
+                    href={block.cta.href}
+                    className="group inline-flex min-h-[46px] items-center gap-2 rounded-full bg-plum px-6 py-2.5 text-[14px] font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-plum-rich"
+                  >
+                    <span>{block.cta.buttonLabel}</span>
+                    <ArrowUpRight
+                      className="h-4 w-4 text-gold-soft transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
+              )}
+            </div>
+          </section>
+        ))}
 
       {service.options && service.options.length > 0 && (
         <section className="bg-fluted-luxury py-20 text-white lg:py-24">
@@ -338,103 +518,163 @@ export function CorporateServiceView({
       )}
 
       {/* 04. STEP-BY-STEP WORKFLOW + STICKY CHECKLIST & RICHMAN ADVANTAGE */}
-      <section className="bg-surface-warm py-20 lg:py-24">
-        <div className="rma-container">
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <FormationReveal>
-                <span className="text-[11.5px] font-semibold uppercase tracking-[0.2em] text-gold-dark">
-                  Advisory Workflow
-                </span>
-                <h2 className="mt-2 text-balance text-[28px] font-semibold leading-[1.15] tracking-[-0.025em] text-plum sm:text-[36px]">
-                  {service.processTitle}
-                </h2>
-              </FormationReveal>
-
-              <FormationStagger className="mt-8 space-y-4">
-                {service.processSteps.map((st) => (
-                  <FormationStaggerItem key={st.step}>
-                    <div className="group flex items-start gap-5 rounded-[20px] border border-border-soft bg-white p-6 shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-md">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-plum text-[13px] font-semibold text-gold-soft tabular-nums transition-transform duration-300 group-hover:scale-105">
-                        {st.step}
-                      </span>
-                      <div>
-                        <h3 className="text-[17.5px] font-semibold text-plum">
-                          {st.title}
-                        </h3>
-                        <p className="mt-1.5 text-[14px] leading-[1.65] text-body">
-                          {st.description}
-                        </p>
-                      </div>
-                    </div>
-                  </FormationStaggerItem>
-                ))}
-              </FormationStagger>
-            </div>
-
-            <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:col-span-5">
-              <FormationReveal>
-                <div className="rounded-[24px] border border-border-soft bg-white p-7 shadow-xs">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-plum text-gold-soft">
-                      <FileCheck2 className="h-5 w-5" aria-hidden="true" />
+      {(service.processSteps.length > 0 ||
+        service.requirements.length > 0 ||
+        service.whyRichManPoints.length > 0 ||
+        (service.whyRichManParagraphs &&
+          service.whyRichManParagraphs.length > 0)) && (
+        <section className="bg-surface-warm py-20 lg:py-24">
+          <div className="rma-container">
+            <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+              {service.processSteps.length > 0 && (
+                <div className="lg:col-span-7">
+                  <FormationReveal>
+                    <span className="text-[11.5px] font-semibold uppercase tracking-[0.2em] text-gold-dark">
+                      Advisory Workflow
                     </span>
-                    <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-dark">
-                        Documentation
-                      </span>
-                      <h2 className="text-[20px] font-semibold text-plum">
-                        {service.requirementsTitle}
-                      </h2>
-                    </div>
-                  </div>
-                  <ul className="mt-5 divide-y divide-border-soft">
-                    {service.requirements.map((req) => (
-                      <li
-                        key={req}
-                        className="flex items-start gap-3 py-3 text-[14px] leading-[1.6] text-ink first:pt-0 last:pb-0"
-                      >
-                        <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark"
-                          strokeWidth={2.8}
-                          aria-hidden="true"
-                        />
-                        <span>{req}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </FormationReveal>
+                    <h2 className="mt-2 text-balance text-[28px] font-semibold leading-[1.15] tracking-[-0.025em] text-plum sm:text-[36px]">
+                      {service.processTitle}
+                    </h2>
+                    {service.processIntro && (
+                      <p className="mt-2.5 max-w-xl text-[15px] leading-[1.68] text-body">
+                        {service.processIntro}
+                      </p>
+                    )}
+                  </FormationReveal>
 
-              <FormationReveal delay={0.1}>
-                <div className="rounded-[24px] bg-plum p-7 text-white shadow-lg">
-                  <div className="flex items-center gap-2 text-gold-soft">
-                    <Landmark className="h-4.5 w-4.5" aria-hidden="true" />
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.18em]">
-                      The RichMan Standard
-                    </span>
-                  </div>
-                  <h3 className="mt-2 text-[20px] font-semibold text-white">
-                    {service.whyRichManTitle}
-                  </h3>
-                  <div className="mt-4 space-y-4">
-                    {service.whyRichManPoints.map((pt) => (
-                      <div key={pt.title} className="border-l-2 border-gold/55 pl-4">
-                        <p className="text-[14.5px] font-semibold text-gold-soft">
-                          {pt.title}
-                        </p>
-                        <p className="mt-0.5 text-[13.5px] leading-[1.6] text-lavender/90">
-                          {pt.description}
-                        </p>
-                      </div>
+                  <FormationStagger className="mt-8 space-y-4">
+                    {service.processSteps.map((st) => (
+                      <FormationStaggerItem key={st.step}>
+                        <div className="group flex items-start gap-5 rounded-[20px] border border-border-soft bg-white p-6 shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-md">
+                          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-plum text-[13px] font-semibold text-gold-soft tabular-nums transition-transform duration-300 group-hover:scale-105">
+                            {st.step}
+                          </span>
+                          <div>
+                            <h3 className="text-[17.5px] font-semibold text-plum">
+                              {st.title}
+                            </h3>
+                            <p className="mt-1.5 text-[14px] leading-[1.65] text-body">
+                              {st.description}
+                            </p>
+                          </div>
+                        </div>
+                      </FormationStaggerItem>
                     ))}
-                  </div>
+                  </FormationStagger>
                 </div>
-              </FormationReveal>
+              )}
+
+              <div
+                className={`flex flex-col gap-6 ${
+                  service.processSteps.length > 0
+                    ? "lg:sticky lg:top-28 lg:col-span-5"
+                    : "lg:col-span-12 lg:grid lg:grid-cols-2"
+                }`}
+              >
+                {service.requirements.length > 0 && (
+                  <FormationReveal>
+                    <div className="rounded-[24px] border border-border-soft bg-white p-7 shadow-xs">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-plum text-gold-soft">
+                          <FileCheck2 className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <div>
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-dark">
+                            Overview
+                          </span>
+                          <h2 className="text-[20px] font-semibold text-plum">
+                            {service.requirementsTitle}
+                          </h2>
+                        </div>
+                      </div>
+                      <ul className="mt-5 divide-y divide-border-soft">
+                        {service.requirements.map((req) => (
+                          <li
+                            key={req}
+                            className="flex items-start gap-3 py-3 text-[14px] leading-[1.6] text-ink first:pt-0 last:pb-0"
+                          >
+                            <Check
+                              className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark"
+                              strokeWidth={2.8}
+                              aria-hidden="true"
+                            />
+                            <span>{req}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </FormationReveal>
+                )}
+
+                <FormationReveal delay={0.1}>
+                  <div className="rounded-[24px] bg-plum p-7 text-white shadow-lg">
+                    <div className="flex items-center gap-2 text-gold-soft">
+                      <Landmark className="h-4.5 w-4.5" aria-hidden="true" />
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.18em]">
+                        The RichMan Standard
+                      </span>
+                    </div>
+                    <h3 className="mt-2 text-[20px] font-semibold text-white">
+                      {service.whyRichManTitle}
+                    </h3>
+                    {service.whyRichManParagraphs &&
+                      service.whyRichManParagraphs.length > 0 && (
+                        <div className="mt-4 space-y-3 text-[14px] leading-[1.68] text-lavender/90">
+                          {service.whyRichManParagraphs.map((p, idx) => (
+                            <p key={idx}>{p}</p>
+                          ))}
+                        </div>
+                      )}
+                    {service.whyRichManPoints.length > 0 && (
+                      <div className="mt-4 space-y-4">
+                        {service.whyRichManPoints.map((pt) => (
+                          <div
+                            key={pt.title}
+                            className="border-l-2 border-gold/55 pl-4"
+                          >
+                            <p className="text-[14.5px] font-semibold text-gold-soft">
+                              {pt.title}
+                            </p>
+                            {pt.description && (
+                              <p className="mt-0.5 text-[13.5px] leading-[1.6] text-lavender/90">
+                                {pt.description}
+                              </p>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    {service.whyRichManFooterBullets &&
+                      service.whyRichManFooterBullets.length > 0 && (
+                        <ul className="mt-5 flex flex-wrap gap-2 border-t border-white/15 pt-4">
+                          {service.whyRichManFooterBullets.map((item) => (
+                            <li
+                              key={item}
+                              className="rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 text-[12.5px] font-medium text-white"
+                            >
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    {service.whyRichManCta && (
+                      <div className="mt-6 border-t border-white/15 pt-5">
+                        <Link
+                          href={service.whyRichManCta.href}
+                          className="bg-gradient-gold inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2 text-[13.5px] font-semibold text-plum-deep transition-all hover:-translate-y-0.5 hover:brightness-105"
+                        >
+                          <span>{service.whyRichManCta.buttonLabel}</span>
+                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+                </FormationReveal>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* 05. WATERMARK FAQ */}
       {service.faqs.length > 0 && (
@@ -538,8 +778,14 @@ export function CorporateServiceView({
             <FormationReveal delay={0.1} className="lg:col-span-7">
               <ConsultationForm
                 defaultService={defaultConsultationOption}
-                heading={`Enquire About ${service.title}`}
-                subtitle="Speak directly with our Dubai accounting, audit, and FTA tax specialists."
+                heading={
+                  service.consultationCopy?.heading ??
+                  `Enquire About ${service.title}`
+                }
+                subtitle={
+                  service.consultationCopy?.subtitle ??
+                  "Speak directly with our Dubai accounting, audit, and FTA tax specialists."
+                }
               />
             </FormationReveal>
           </div>

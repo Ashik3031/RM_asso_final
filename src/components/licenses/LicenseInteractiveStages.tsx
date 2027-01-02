@@ -21,9 +21,11 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function LicenseFilingTimeline({
   title,
+  intro,
   steps,
 }: {
   title: string;
+  intro?: string;
   steps: LicenseStepItem[];
 }) {
   const prefersReduced = useReducedMotion();
@@ -60,6 +62,11 @@ export function LicenseFilingTimeline({
             <h2 className="mt-2 text-balance text-[28px] font-semibold leading-[1.14] tracking-[-0.02em] text-white sm:text-[38px]">
               {title}
             </h2>
+            {intro && (
+              <p className="mt-3 text-[15px] leading-[1.68] text-lavender/85">
+                {intro}
+              </p>
+            )}
           </div>
 
           <div className="inline-flex items-center gap-2 self-start rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[12.5px] font-medium text-lavender lg:self-auto">

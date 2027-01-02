@@ -129,15 +129,15 @@ export function AboutStorySection() {
         {/* Section Header */}
         <div className="flex max-w-3xl flex-col gap-3">
           <span className="text-[12px] font-semibold uppercase leading-[16px] tracking-widest text-gold-dark">
-            Who We Are
+            About RichMan Associate
           </span>
           <h2 className="text-balance text-[28px] font-semibold leading-[1.15] tracking-[-0.025em] text-plum sm:text-[36px] md:text-[42px]">
-            Built on Integrity, Precision, and{" "}
-            <span className="text-gold-dark">One-on-One Counsel</span>
+            Built on Integrity, Expertise, and{" "}
+            <span className="text-gold-dark">Long-Term Success</span>
           </h2>
           <p className="text-pretty text-[16px] leading-[26px] text-body md:text-[18px] md:leading-[28px]">
-            Founded in Dubai to replace fragmented brokers with a single,
-            accountable corporate partner for ambitious founders.
+            Comprehensive solutions for business establishment, sustainable
+            development, and hassle-free compliance across the UAE and beyond.
           </p>
         </div>
 
@@ -148,27 +148,25 @@ export function AboutStorySection() {
             <div className="flex flex-col gap-4">
               <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#E9D5A7] bg-[#FBF3E0] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-gold-dark">
                 <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
-                Our Story
+                About RichMan Associate
               </span>
 
               <div className="space-y-4 text-[15px] leading-[1.72] text-body sm:text-[15.5px]">
                 <p>
-                  RichMan Associate is a Dubai-based corporate consultancy
-                  founded on a simple belief: building a business in the UAE
-                  should feel clear, protected, and personally supported — never
-                  bureaucratic or transactional.
+                  We are not just consultants at RichMan Associate; we are your
+                  trusted partner in cutting through the intricacies of the
+                  business environment of the UAE and beyond. We are a dynamic
+                  consultancy organization that specializes in offering
+                  comprehensive solutions for business establishment,
+                  sustainable development, and hassle-free compliance. Our
+                  success is founded on the pillars of integrity and expertise,
+                  guaranteeing that even the most complex procedures are made as
+                  simple as possible.
                 </p>
                 <p>
-                  Over 5+ years in the business, our advisors, PRO officers, and
-                  financial specialists have guided 5,000+ entrepreneurs,
-                  startups, and international corporate groups through the
-                  nuances of operating across the Emirates.
-                </p>
-                <p>
-                  We pride ourselves on our one-on-one approach — taking time to
-                  understand each founder&apos;s commercial vision, spotting
-                  regulatory or banking obstacles early, and standing beside our
-                  clients as a long-term strategic ally.
+                  From incorporation and licensure to banking, accounting, tax
+                  registration, and digital innovation, we provide strategic
+                  assistance created to drive your long-term success.
                 </p>
               </div>
             </div>
@@ -263,11 +261,15 @@ export function AboutStorySection() {
                   </h3>
                 </div>
                 <p className="text-pretty text-[15px] leading-[24px] text-body">
-                  To enable both newly established ventures and expanding
-                  international enterprises to succeed in the global economy. We
-                  serve as the trusted bridge between strategic plans and
-                  compliant execution through honesty, specialist advice, and
-                  client-first service.
+                  Our Mission at RichMan Associate is to enable businesses, both
+                  new and old, to succeed in the fast-changing global economy.
+                  We aim to be the respected link between your plans and their
+                  effective execution, providing unmatched value through our
+                  honesty, expertise, and customer-centric philosophy. We
+                  believe in streamlining complicated business operations,
+                  providing seasoned advice, and delivering complete solutions
+                  that promote long-term growth and compliance with regulatory
+                  requirements.
                 </p>
               </div>
 
@@ -334,13 +336,23 @@ export function AboutStorySection() {
                     Our Vision
                   </h3>
                 </div>
-                <p className="text-pretty text-[15px] leading-[24px] text-body">
-                  To build a business environment where entrepreneurs and
-                  investors launch, scale, and operate with complete confidence
-                  — backed by a proactive advisory ally that demystifies UAE
-                  regulatory complexity and embraces modern financial
-                  technology.
-                </p>
+                <div className="space-y-3 text-pretty text-[15px] leading-[24px] text-body">
+                  <p>
+                    Our vision is to build a world where entrepreneurs and
+                    businesses can start, develop, and thrive with complete
+                    confidence, knowing they have a trusted and capable ally in
+                    RichMan Associate, demystifying complexity and paving the
+                    way to enduring success. We see RichMan Associate as the
+                    UAE&apos;s foremost consultancy firm, renowned for our
+                    creative solutions and unrelenting support of client
+                    success.
+                  </p>
+                  <p>
+                    We seek to continually grow in terms of outreach and
+                    service, expecting market developments and adopting emerging
+                    technologies to provide world-class solutions.
+                  </p>
+                </div>
               </div>
 
               <div className="flex items-center justify-between border-t border-border-soft pt-4">
